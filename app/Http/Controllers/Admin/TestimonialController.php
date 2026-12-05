@@ -13,7 +13,7 @@ class TestimonialController extends PhotoController
         return [
             'title' => 'Testimoni untuk Rian',
             'route' => 'admin.testimonials',
-            'hint'  => 'Foto testimoni dari konsumen untuk Rian (screenshot chat / foto serah terima motor; disarankan rasio 4:5 atau persegi). Beranda hanya menampilkan 4 foto aktif pertama menurut urutan.',
+            'hint'  => 'Foto testimoni dari konsumen untuk Rian (screenshot chat / foto serah terima motor; disarankan rasio 4:5 atau persegi). Format JPG, PNG, atau WebP. Beranda menampilkan 4 foto aktif pertama (di HP 2 foto), halaman Tentang Rian menampilkan hingga 8 foto.',
         ];
     }
 }

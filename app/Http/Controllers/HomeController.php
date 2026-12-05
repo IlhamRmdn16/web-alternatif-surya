@@ -29,9 +29,9 @@ class HomeController extends Controller
             ])->values());
         });
 
-        $promos = Promo::active()->latest()->take(3)->get();
+        $promos = Promo::active()->latest()->take(4)->get();
         $faqs = Faq::where('is_active', true)->orderBy('sort')->get();   // FAQ hanya ada di beranda: tampilkan semua
-        $posts = Post::published()->orderByDesc('published_at')->take(3)->get();
+        $posts = Post::published()->orderByDesc('published_at')->take(4)->get();
         // Testimoni: hanya 4 foto aktif pertama (diganti/diurutkan di Admin > Testimoni Beranda)
         $testimonials = Photo::shown(Photo::GROUP_TESTIMONIAL)->take(4)->get();
 

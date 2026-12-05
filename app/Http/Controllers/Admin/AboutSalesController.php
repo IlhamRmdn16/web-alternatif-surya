@@ -20,7 +20,7 @@ class AboutSalesController extends Controller
         $r->validate([
             'about.name'     => 'required|string|max:100',
             'about.headline' => 'required|string|max:150',
-            'photo'          => 'nullable|image|max:5120',
+            'photo'          => 'nullable|mimes:jpg,jpeg,png,webp|max:5120',
         ], [], ['about.name' => 'Nama', 'about.headline' => 'Judul', 'photo' => 'Foto profil']);
 
         $current = AboutSales::get();

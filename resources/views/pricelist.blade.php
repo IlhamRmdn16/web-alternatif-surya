@@ -11,14 +11,14 @@
 @endphp
 <section class="mx-auto max-w-7xl px-4 pt-10 md:pt-12"
          x-data="{ cat: {{ Js::from($catInit) }} }">
-    <h1 class="text-xl font-extrabold text-zinc-900 md:text-3xl">Daftar Harga Motor Honda Garut</h1>
+    <h1 class="text-xl font-extrabold text-zinc-900 md:text-2xl">Daftar Harga Motor Honda Garut</h1>
     <div class="mt-3 h-1 w-14 rounded bg-honda"></div>
     <p class="mt-4 text-sm leading-relaxed text-zinc-600">Harga OTR setiap tipe motor Honda di dealer kami, termasuk potongan untuk pembelian cash. Harga dapat berubah sewaktu-waktu, hubungi kami untuk konfirmasi harga dan stok terbaru.</p>
 
     {{-- Brosur & Daftar Harga PDF (diatur di Admin > Brosur & Daftar Harga) --}}
     @if($brochures->isNotEmpty())
         <div id="brosur" class="mt-8 rounded-3xl border border-red-100 bg-gradient-to-br from-red-50 to-white p-5 md:p-7">
-            <h2 class="text-base font-extrabold text-zinc-900 md:text-lg">Brosur & Daftar Harga (PDF)</h2>
+            <h2 class="text-lg font-extrabold text-zinc-900 md:text-xl">Brosur & Daftar Harga (PDF)</h2>
             <p class="mt-1 text-sm text-zinc-600">Lihat atau unduh daftar harga dan simulasi kredit lengkap dalam format PDF.</p>
 
             <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -31,7 +31,7 @@
                             <div class="min-w-0">
                                 <h3 class="text-sm font-bold leading-snug text-zinc-900">{{ $b->title }}</h3>
                                 @if($b->description)<p class="mt-1 line-clamp-2 text-xs text-zinc-500">{{ $b->description }}</p>@endif
-                                <p class="mt-1 text-[11px] text-zinc-400">PDF @if($b->size_label)&middot; {{ $b->size_label }} @endif&middot; Diperbarui {{ $b->updated_at->translatedFormat('d M Y') }}</p>
+                                <p class="mt-1 text-xs text-zinc-400">PDF @if($b->size_label)&middot; {{ $b->size_label }} @endif&middot; Diperbarui {{ $b->updated_at->translatedFormat('d M Y') }}</p>
                             </div>
                         </div>
                         <div class="mt-4 flex gap-2">
@@ -55,7 +55,7 @@
 
     @forelse($categories as $c)
         <div x-show="cat === 'all' || cat === '{{ $c->slug }}'" class="mt-8">
-            <h2 class="text-lg font-extrabold text-zinc-900">Motor Honda {{ $c->name }}</h2>
+            <h2 class="text-lg font-extrabold text-zinc-900 md:text-xl">Motor Honda {{ $c->name }}</h2>
             {{-- Satu kartu per tipe (sama seperti beranda): label seri, tipe, titik warna, foto & harga tipe itu --}}
             <div class="mt-5 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-6 lg:grid-cols-4">
                 @foreach($c->cards as $s)

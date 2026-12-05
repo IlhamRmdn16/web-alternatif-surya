@@ -51,7 +51,7 @@
                  class="mt-6 w-full rounded-2xl md:float-right md:ml-8 md:mb-4 md:mt-4 md:w-5/12">
         @endif
 
-        <h1 class="mt-4 text-xl font-extrabold leading-tight text-zinc-900 md:text-3xl">{{ $post->title }}</h1>
+        <h1 class="mt-4 text-xl font-extrabold leading-tight text-zinc-900 md:text-2xl">{{ $post->title }}</h1>
         <p class="mt-3 text-sm text-zinc-500">{{ $date->translatedFormat('d F Y') }} &middot; CV. Surya Wijaya Sejahtera</p>
 
         <div class="page-content mt-8 md:mt-6">{!! $post->content !!}</div>
@@ -69,8 +69,8 @@
 
 @if($related->isNotEmpty())
 <section class="mx-auto max-w-7xl px-4 pt-10 md:pt-12">
-    <h2 class="text-xl font-extrabold text-zinc-900 md:text-2xl">Berita lainnya</h2>
-    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+    <h2 class="text-lg font-extrabold text-zinc-900 md:text-xl">Berita lainnya</h2>
+    <div class="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-6">
         @foreach($related as $post) @include('partials.post-card') @endforeach
     </div>
 </section>

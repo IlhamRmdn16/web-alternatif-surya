@@ -193,7 +193,7 @@
         {{-- Brand --}}
         <div class="col-span-2 lg:col-span-4">
             <a href="{{ route('home') }}" class="text-lg font-extrabold leading-tight text-white">Dealer Motor <span class="text-red-500">Honda Garut</span></a>
-            <p class="mt-0.5 text-[10px] font-semibold uppercase tracking-widest text-zinc-500">CV. Surya Wijaya Sejahtera</p>
+            <p class="mt-0.5 text-xs font-semibold uppercase tracking-widest text-zinc-500">CV. Surya Wijaya Sejahtera</p>
             <p class="mt-3 max-w-sm text-xs leading-relaxed text-zinc-400">Dealer motor Honda di Garut sejak 1991. Daftar harga lengkap, promo terbaru, simulasi kredit, dan konsultasi pembelian motor Honda yang jujur dan transparan.</p>
             <p class="mt-2 max-w-sm text-xs leading-relaxed text-zinc-400">Website ini dikelola oleh <a href="{{ route('about.sales') }}" class="font-semibold text-white transition hover:text-red-400">{{ \App\Support\Helpers::SALES_LABEL }}, {{ \App\Support\Helpers::SALES_NAME }}</a>.</p>
 
@@ -270,7 +270,7 @@
     </div>
 
     <div class="border-t border-zinc-800">
-        <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-1 px-4 py-3 text-center text-[11px] text-zinc-500 md:flex-row md:text-left">
+        <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-1 px-4 py-3 text-center text-xs text-zinc-500 md:flex-row md:text-left">
             <p>&copy; {{ date('Y') }} HondaGarut.id - CV. Surya Wijaya Sejahtera. Seluruh hak cipta dilindungi.<a href="{{ route('page.show', 'kebijakan-privasi') }}" class="underline underline-offset-2 hover:text-white">Kebijakan Privasi</a></p>
         </div>
     </div>

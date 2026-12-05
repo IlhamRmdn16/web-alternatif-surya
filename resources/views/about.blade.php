@@ -44,8 +44,8 @@
 
     <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-24 pt-12 md:pb-32 md:pt-16 {{ $heroPhoto ? 'lg:grid-cols-2' : '' }}">
         <div>
-            <p class="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.2em] text-amber-300"><span class="h-px w-8 bg-amber-300/70"></span>{{ $h['eyebrow'] }}</p>
-            <h1 class="mt-4 text-2xl font-extrabold leading-[1.15] tracking-tight sm:text-3xl lg:text-4xl">{!! $titleHtml !!}</h1>
+            <p class="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-amber-300"><span class="h-px w-8 bg-amber-300/70"></span>{{ $h['eyebrow'] }}</p>
+            <h1 class="mt-4 text-xl font-extrabold leading-[1.15] tracking-tight sm:text-2xl md:text-3xl">{!! $titleHtml !!}</h1>
             <p class="mt-5 max-w-xl text-sm leading-relaxed text-zinc-300">{{ $h['text'] }}</p>
             <div class="mt-8 flex flex-wrap gap-3">
                 @if($h['btn1'])<a href="#cerita" data-scroll="cerita" class="inline-flex items-center gap-2 rounded-full bg-honda px-6 py-3 text-sm font-bold text-white transition hover:bg-honda-dark">{{ $h['btn1'] }} <span aria-hidden="true">&darr;</span></a>@endif
@@ -68,7 +68,7 @@
     <div class="grid gap-3 sm:grid-cols-3 md:gap-5">
         @foreach($about['stats'] as $st)
             <div class="rounded-2xl border border-zinc-200 bg-white p-5 shadow-lg">
-                <p class="text-xl font-extrabold text-honda md:text-2xl">{{ $st['value'] }}</p>
+                <p class="text-xl font-extrabold text-honda">{{ $st['value'] }}</p>
                 <p class="mt-1 text-sm font-bold text-zinc-900">{{ $st['label'] }}</p>
                 <p class="text-xs text-zinc-500">{{ $st['desc'] }}</p>
             </div>
@@ -83,8 +83,8 @@
             <img src="{{ $storyPhoto }}" alt="{{ $story['title'] }}" loading="lazy" class="aspect-[4/3] w-full rounded-3xl object-cover shadow-xl">
         @endif
         <div>
-            <p class="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.2em] text-honda"><span class="h-px w-8 bg-honda/60"></span>{{ $story['eyebrow'] }}</p>
-            <h2 class="mt-3 text-xl font-extrabold leading-tight tracking-tight text-zinc-900 md:text-2xl">{{ $story['title'] }}</h2>
+            <p class="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-honda"><span class="h-px w-8 bg-honda/60"></span>{{ $story['eyebrow'] }}</p>
+            <h2 class="mt-3 text-lg font-extrabold leading-tight tracking-tight text-zinc-900 md:text-xl">{{ $story['title'] }}</h2>
             <div class="mt-5 space-y-4 text-sm leading-relaxed text-zinc-600">
                 @foreach($paras as $p)<p>{{ $p }}</p>@endforeach
             </div>
@@ -95,8 +95,8 @@
 {{-- LAYANAN --}}
 <section id="layanan" class="mt-10 scroll-mt-20 bg-zinc-50 py-10 md:mt-12 md:py-12 lg:scroll-mt-24">
     <div class="mx-auto max-w-7xl px-4">
-        <p class="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.2em] text-honda"><span class="h-px w-8 bg-honda/60"></span>{{ $svc['eyebrow'] }}</p>
-        <h2 class="mt-3 text-xl font-extrabold leading-tight tracking-tight text-zinc-900 md:text-2xl">{{ $svc['title'] }}</h2>
+        <p class="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-honda"><span class="h-px w-8 bg-honda/60"></span>{{ $svc['eyebrow'] }}</p>
+        <h2 class="mt-3 text-lg font-extrabold leading-tight tracking-tight text-zinc-900 md:text-xl">{{ $svc['title'] }}</h2>
         <p class="mt-4 text-sm leading-relaxed text-zinc-600">{{ $svc['intro'] }}</p>
 
         <div class="mt-8 grid gap-4 md:grid-cols-3 md:gap-6">
@@ -114,8 +114,8 @@
 
 {{-- VISI & MISI --}}
 <section class="mx-auto max-w-7xl px-4 pt-10 md:pt-12">
-    <p class="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.2em] text-honda"><span class="h-px w-8 bg-honda/60"></span>{{ $vm['eyebrow'] }}</p>
-    <h2 class="mt-3 text-xl font-extrabold leading-tight tracking-tight text-zinc-900 md:text-2xl">{{ $vm['title'] }}</h2>
+    <p class="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-honda"><span class="h-px w-8 bg-honda/60"></span>{{ $vm['eyebrow'] }}</p>
+    <h2 class="mt-3 text-lg font-extrabold leading-tight tracking-tight text-zinc-900 md:text-xl">{{ $vm['title'] }}</h2>
 
     <div class="mt-8 grid gap-4 md:grid-cols-2 md:gap-6">
         <div class="rounded-3xl bg-zinc-50 p-6 md:p-8">
@@ -135,8 +135,8 @@
 {{-- GALERI DEALER (foto diatur di Admin > Galeri Dealer) --}}
 @if(isset($photos) && $photos->isNotEmpty())
 <section id="galeri" class="mx-auto max-w-7xl scroll-mt-24 px-4 pt-10 md:pt-12">
-    <p class="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.2em] text-honda"><span class="h-px w-8 bg-honda/60"></span>Galeri</p>
-    <h2 class="mt-3 text-xl font-extrabold leading-tight tracking-tight text-zinc-900 md:text-2xl">Suasana dealer kami</h2>
+    <p class="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-honda"><span class="h-px w-8 bg-honda/60"></span>Galeri</p>
+    <h2 class="mt-3 text-lg font-extrabold leading-tight tracking-tight text-zinc-900 md:text-xl">Suasana dealer kami</h2>
     <div class="mt-6">@include('partials.photo-gallery', ['photos' => $photos, 'alt' => 'Dealer Motor Honda Garut - CV. Surya Wijaya Sejahtera'])</div>
 </section>
 @endif
@@ -157,8 +157,8 @@
 <section class="mx-auto max-w-7xl px-4 pt-10 md:pt-12"
          x-data="{ q: '', all: {{ Js::from($areas->map(fn ($a) => Str::lower($a['name']))->values()) }},
                    get shown() { const s = this.q.trim().toLowerCase(); return s === '' ? this.all.length : this.all.filter(n => n.includes(s)).length; } }">
-    <p class="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.2em] text-honda"><span class="h-px w-8 bg-honda/60"></span>{{ $ar['eyebrow'] }}</p>
-    <h2 class="mt-3 text-xl font-extrabold leading-tight tracking-tight text-zinc-900 md:text-2xl">{{ $ar['title'] }}</h2>
+    <p class="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-honda"><span class="h-px w-8 bg-honda/60"></span>{{ $ar['eyebrow'] }}</p>
+    <h2 class="mt-3 text-lg font-extrabold leading-tight tracking-tight text-zinc-900 md:text-xl">{{ $ar['title'] }}</h2>
     <p class="mt-4 text-sm leading-relaxed text-zinc-600">{{ $ar['intro'] }}</p>
 
     <div class="mt-8 rounded-3xl border border-zinc-200 bg-white p-5 shadow-sm md:p-8">
@@ -178,10 +178,10 @@
                 @php($isHome = $homeArea !== '' && Str::lower($a['name']) === Str::lower($homeArea))
                 <li x-show="q.trim() === '' || {{ Js::from(Str::lower($a['name'])) }}.includes(q.trim().toLowerCase())"
                     class="flex items-center gap-2.5 rounded-xl border px-3 py-2.5 text-sm {{ $isHome ? 'border-honda bg-red-50 font-bold text-honda' : 'border-zinc-200 bg-zinc-50 font-medium text-zinc-700' }}">
-                    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold {{ $isHome ? 'bg-honda text-white' : 'bg-white text-zinc-400 ring-1 ring-zinc-200' }}">{{ $i + 1 }}</span>
+                    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold {{ $isHome ? 'bg-honda text-white' : 'bg-white text-zinc-400 ring-1 ring-zinc-200' }}">{{ $i + 1 }}</span>
                     <span class="min-w-0">
                         <span class="block truncate">{{ $a['name'] }}</span>
-                        @if($isHome)<span class="block text-[10px] font-semibold uppercase tracking-wide">Lokasi dealer</span>@endif
+                        @if($isHome)<span class="block text-xs font-semibold uppercase tracking-wide">Lokasi dealer</span>@endif
                     </span>
                 </li>
             @endforeach

@@ -122,7 +122,7 @@
 
         <div>
             <span class="rounded-full bg-honda px-3 py-1 text-xs font-semibold text-white">{{ $motor->category->name }}</span>
-            <h1 class="mt-3 text-xl font-extrabold text-zinc-900 md:text-3xl">{{ $motor->full_name }}</h1>
+            <h1 class="mt-3 text-xl font-extrabold text-zinc-900 md:text-2xl">{{ $motor->full_name }}</h1>
 
             @if($siblings->count() > 1)
                 <p class="mt-6 text-sm font-bold text-zinc-900">Pilih tipe {{ $motor->name }}</p>
@@ -150,7 +150,7 @@
                     <div x-show="offer.discount > 0" class="grid grid-cols-2 gap-4" @if($first['discount'] <= 0) style="display:none" @endif>
                         <div>
                             <p class="text-xs font-semibold text-zinc-500">Harga OTR</p>
-                            <p class="mt-1 text-base font-bold md:text-lg" style="text-decoration:line-through;color:#a1a1aa" x-text="rp(offer.price)">{{ $rp($first['price']) }}</p>
+                            <p class="mt-1 text-base font-bold" style="text-decoration:line-through;color:#a1a1aa" x-text="rp(offer.price)">{{ $rp($first['price']) }}</p>
                         </div>
                         <div>
                             <p class="text-xs font-semibold text-zinc-500">Harga Setelah Diskon</p>

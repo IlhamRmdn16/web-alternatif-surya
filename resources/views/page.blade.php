@@ -29,8 +29,8 @@
             <nav class="text-xs text-white/60" aria-label="Breadcrumb">
                 <a href="{{ route('home') }}" class="hover:text-white">Beranda</a> / <span class="text-white">{{ $page->title }}</span>
             </nav>
-            <p class="mt-6 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.2em] text-amber-300"><span class="h-px w-8 bg-amber-300/70"></span>Transparansi data</p>
-            <h1 class="mt-4 text-2xl font-extrabold leading-[1.15] tracking-tight sm:text-3xl lg:text-4xl">{{ $page->title }}</h1>
+            <p class="mt-6 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-amber-300"><span class="h-px w-8 bg-amber-300/70"></span>Transparansi data</p>
+            <h1 class="mt-4 text-xl font-extrabold leading-[1.15] tracking-tight sm:text-2xl md:text-3xl">{{ $page->title }}</h1>
             @if($page->meta_description)<p class="mt-5 max-w-xl text-sm leading-relaxed text-zinc-300">{{ $page->meta_description }}</p>@endif
         </div>
 

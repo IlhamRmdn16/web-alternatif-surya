@@ -30,7 +30,7 @@
     <nav class="text-xs text-zinc-500" aria-label="Breadcrumb">
         <a href="{{ route('home') }}" class="hover:text-honda">Beranda</a> / <span class="text-zinc-800">Tentang Sales Counter</span>
     </nav>
-    <h1 class="mt-4 text-xl font-extrabold text-zinc-900 md:text-3xl">{{ $about['headline'] }}</h1>
+    <h1 class="mt-4 text-xl font-extrabold text-zinc-900 md:text-2xl">{{ $about['headline'] }}</h1>
     <div class="mt-3 h-1 w-14 rounded bg-honda"></div>
     <p class="mt-4 text-sm font-bold text-honda">{{ $about['role'] }}</p>
     <p class="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-600">{{ $about['intro'] }}</p>
@@ -51,7 +51,7 @@
             @if(count($points))
                 <ul class="mt-6 space-y-3 text-sm leading-relaxed text-zinc-700">
                     @foreach($points as $pt)
-                        <li class="flex gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-honda text-[11px] font-bold text-white" aria-hidden="true">&#10003;</span><span>{{ $pt }}</span></li>
+                        <li class="flex gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-honda text-xs font-bold text-white" aria-hidden="true">&#10003;</span><span>{{ $pt }}</span></li>
                     @endforeach
                 </ul>
             @endif
@@ -66,6 +66,15 @@
         </div>
     </div>
 </section>
+
+{{-- TESTIMONI konsumen untuk Rian (maks. 8 foto; diatur di Admin > Testimoni Rian) --}}
+@if($testimonials->isNotEmpty())
+<section id="testimoni" class="mx-auto max-w-7xl scroll-mt-24 px-4 pt-10 md:pt-12">
+    <h2 class="text-lg font-extrabold text-zinc-900 md:text-xl">Testimoni Konsumen untuk {{ $name }}</h2>
+    <p class="mt-1 text-sm text-zinc-500">Cerita konsumen yang sudah dibantu {{ $name }} memilih motor Honda.</p>
+    <div class="mt-5">@include('partials.photo-gallery', ['photos' => $testimonials, 'alt' => 'Testimoni konsumen untuk '.$name.', '.$about['role']])</div>
+</section>
+@endif
 
 {{-- GALERI (foto tambahan, diatur di Admin > Galeri Sales Counter) --}}
 @if($photos->isNotEmpty())
