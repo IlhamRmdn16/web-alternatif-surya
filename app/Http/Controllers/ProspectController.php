@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Motor;
 use App\Models\Prospect;
-use App\Models\Setting;
 use App\Support\Helpers;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -86,13 +85,12 @@ class ProspectController extends Controller
         ]);
     }
 
-    /** Tombol WhatsApp (semua halaman): simpan nama + nomor, lalu kembalikan link WhatsApp sales counter (atau call center dari halaman Kontak). */
+    /** Tombol WhatsApp (semua halaman): simpan nama + nomor, lalu kembalikan link WhatsApp sales counter. */
     public function wa(Request $r)
     {
         $data = $r->validate([
             'name'        => 'required|string|max:100',
             'phone'       => ['required', 'string', 'regex:/^[0-9+\-\s]{8,20}$/'],
-            'call_center' => 'nullable|boolean',
             'topic'       => 'nullable|string|max:150',
             'page'        => 'nullable|string|max:255',
             'consent'     => 'accepted',
@@ -102,18 +100,9 @@ class ProspectController extends Controller
             'consent.accepted' => 'Centang persetujuan untuk dihubungi oleh sales counter kami.',
         ], ['name' => 'Nama', 'phone' => 'Nomor WhatsApp']);
 
-        if ($r->boolean('call_center')) {
-            $number = Setting::normalizeNumber(Setting::where('key', 'call_center')->value('value'));
-            if ($number === '') {
-                return response()->json(['message' => 'Nomor call center belum tersedia.'], 422);
-            }
-            $targetName = 'Call Center';
-            $greeting = 'Halo Call Center Dealer Motor Honda Garut';
-        } else {
-            $number = Helpers::salesWa();
-            $targetName = $this->salesLabel();
-            $greeting = $this->greeting();
-        }
+        $number = Helpers::salesWa();
+        $targetName = $this->salesLabel();
+        $greeting = $this->greeting();
 
         Prospect::create([
             'source'     => 'whatsapp',

@@ -89,7 +89,7 @@
         'logo' => $logo,
         'image' => $ogImage,
         'foundingDate' => '1991',
-        'telephone' => $settings['phone'] ?? null,
+        'telephone' => '+'.\App\Support\Helpers::salesWa(),   // satu-satunya nomor: WhatsApp Sales Counter
         'email' => $settings['email'] ?? null,
         'address' => ['@type' => 'PostalAddress', 'streetAddress' => 'Jl. Papandayan No.112, Kota Kulon, Kec. Garut Kota', 'addressLocality' => 'Garut', 'addressRegion' => 'Jawa Barat', 'postalCode' => '44114', 'addressCountry' => 'ID'],
         'hasMap' => $mapUrl,
@@ -233,12 +233,6 @@
                     <svg class="mt-0.5 h-4 w-4 shrink-0 text-red-500" fill="currentColor" viewBox="0 0 24 24"><path d="{{ $waPath }}"/></svg>
                     <span class="text-zinc-400">{{ \App\Support\Helpers::SALES_LABEL }} ({{ \App\Support\Helpers::SALES_NAME }}):<br><button type="button" x-data @click="$dispatch('open-wa')" class="font-semibold text-white transition hover:text-red-400">{{ \App\Support\Helpers::salesDisplay() }}</button></span>
                 </li>
-                @if(! empty($settings['phone']))
-                    <li class="flex gap-2.5">
-                        <svg class="mt-0.5 h-4 w-4 shrink-0 text-red-500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                        <a href="tel:{{ preg_replace('/[^0-9+]/', '', $settings['phone']) }}" class="text-zinc-400 transition hover:text-white">{{ $settings['phone'] }}</a>
-                    </li>
-                @endif
                 @if(! empty($settings['email']))
                     <li class="flex gap-2.5">
                         <svg class="mt-0.5 h-4 w-4 shrink-0 text-red-500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
@@ -289,8 +283,8 @@
     </button>
     <div x-show="open" x-cloak class="fixed inset-0 z-50 flex items-end justify-center overflow-y-auto bg-black/50 p-4 sm:items-center">
         <form @submit.prevent="submit" @click.outside="open = false" class="my-auto w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
-            <h2 class="text-base font-bold text-zinc-900" x-text="callCenter ? 'Hubungi Call Center' : 'Chat Sales Counter {{ \App\Support\Helpers::SALES_NAME }}'">Chat Sales Counter {{ \App\Support\Helpers::SALES_NAME }}</h2>
-            <p class="mt-1 text-sm text-zinc-500" x-text="callCenter ? 'Isi nama dan nomor WhatsApp Anda, lalu kami arahkan ke WhatsApp call center.' : 'Isi nama dan nomor WhatsApp Anda, lalu kami arahkan ke WhatsApp {{ \App\Support\Helpers::SALES_NAME }} ({{ \App\Support\Helpers::SALES_LABEL }}).'">Isi nama dan nomor WhatsApp Anda, lalu kami arahkan ke WhatsApp {{ \App\Support\Helpers::SALES_NAME }} ({{ \App\Support\Helpers::SALES_LABEL }}).</p>
+            <h2 class="text-base font-bold text-zinc-900">Chat Sales Counter {{ \App\Support\Helpers::SALES_NAME }}</h2>
+            <p class="mt-1 text-sm text-zinc-500">Isi nama dan nomor WhatsApp Anda, lalu kami arahkan ke WhatsApp {{ \App\Support\Helpers::SALES_NAME }} ({{ \App\Support\Helpers::SALES_LABEL }}).</p>
 
             <label class="mt-4 block text-sm font-semibold">Nama
                 <input x-model="name" type="text" maxlength="100" class="mt-1 w-full rounded-xl border border-zinc-300 px-4 py-2.5 focus:border-honda focus:ring-honda">

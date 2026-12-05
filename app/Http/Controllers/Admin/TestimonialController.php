@@ -11,9 +11,9 @@ class TestimonialController extends PhotoController
     protected function meta(): array
     {
         return [
-            'title' => 'Foto Testimoni',
+            'title' => 'Testimoni untuk Rian',
             'route' => 'admin.testimonials',
-            'hint'  => 'Foto testimoni (screenshot chat / foto serah terima motor; disarankan rasio 4:5 atau persegi). Beranda hanya menampilkan 4 foto aktif pertama menurut urutan.',
+            'hint'  => 'Foto testimoni dari konsumen untuk Rian (screenshot chat / foto serah terima motor; disarankan rasio 4:5 atau persegi). Beranda hanya menampilkan 4 foto aktif pertama menurut urutan.',
         ];
     }
 }

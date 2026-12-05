@@ -41,7 +41,7 @@ return new class extends Migration {
         // 3) Pengaturan baru untuk blok testimoni di beranda (hanya dibuat jika belum ada)
         $defaults = [
             'testimonial_count' => '5.000',
-            'testimonial_text'  => 'Dealer motor Honda terpercaya di Garut. Terima kasih atas kepercayaan Anda.',
+            'testimonial_text'  => 'Testimoni konsumen untuk Rian Fitriana, Sales Counter Surya Wijaya. Terima kasih atas kepercayaan Anda.',
         ];
         foreach ($defaults as $key => $value) {
             if (! DB::table('settings')->where('key', $key)->exists()) {

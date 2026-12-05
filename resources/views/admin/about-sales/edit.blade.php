@@ -18,7 +18,7 @@
         @include('admin.about.field', ['path' => 'intro', 'label' => 'Kalimat pengantar (di bawah judul)', 'type' => 'textarea', 'rows' => 3])
         @include('admin.about.field', ['path' => 'cta', 'label' => 'Tulisan tombol WhatsApp'])
         <div>
-            <p class="text-sm font-semibold">Foto profil</p>
+            <p class="text-sm font-semibold">Foto profil (tampil di samping isi perkenalan, bukan di bagian atas halaman)</p>
             @if(! empty($about['photo']))
                 <img src="{{ asset('storage/'.$about['photo']) }}" class="mt-2 h-28 rounded-xl object-cover" alt="">
                 <label class="mt-2 flex items-center gap-2 text-sm font-semibold text-red-600"><input type="checkbox" name="remove_photo" value="1"> Hapus foto ini</label>

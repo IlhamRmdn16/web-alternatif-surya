@@ -115,16 +115,16 @@
     @endif
 </section>
 
-{{-- Testimoni: angka kepercayaan + maksimal 4 foto (diatur di Admin > Testimoni Beranda & Pengaturan) --}}
+{{-- Testimoni konsumen untuk Rian: angka kepercayaan + maksimal 4 foto (diatur di Admin > Testimoni Beranda & Pengaturan) --}}
 @php($tCount = trim((string) ($settings['testimonial_count'] ?? '')) ?: '5.000')
-@php($tText = trim((string) ($settings['testimonial_text'] ?? '')) ?: 'Dealer motor Honda terpercaya di Garut. Terima kasih atas kepercayaan Anda.')
+@php($tText = trim((string) ($settings['testimonial_text'] ?? '')) ?: 'Testimoni konsumen untuk '.\App\Support\Helpers::SALES_NAME.', '.\App\Support\Helpers::SALES_LABEL.'. Terima kasih atas kepercayaan Anda.')
 <section class="mx-auto max-w-7xl px-4 pt-10 md:pt-12" aria-labelledby="testimoni-judul">
     <div class="rounded-3xl bg-zinc-900 px-5 py-10 text-center text-white md:px-10 md:py-14">
         <p class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-amber-300">
-            <span aria-hidden="true">&#9733;</span> Dealer Terpercaya
+            <span aria-hidden="true">&#9733;</span> Sales Counter Terpercaya
         </p>
         <h2 id="testimoni-judul" class="mx-auto mt-4 max-w-2xl text-xl font-extrabold leading-tight tracking-tight md:text-3xl">
-            Lebih dari <span class="text-red-400">{{ $tCount }}</span> konsumen telah mempercayakan motor Honda mereka kepada kami
+            Lebih dari <span class="text-red-400">{{ $tCount }}</span> konsumen telah mempercayakan pembelian motor Honda mereka kepada {{ \App\Support\Helpers::SALES_NAME }}
         </h2>
         <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-zinc-300">{{ $tText }}</p>
 
@@ -133,14 +133,14 @@
                 <div class="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
                     @foreach($testimonials as $k => $t)
                         <button type="button" @click="i = {{ $k }}" class="group overflow-hidden rounded-2xl bg-white/5 ring-1 ring-white/10" aria-label="Perbesar testimoni {{ $k + 1 }}">
-                            <img src="{{ asset('storage/'.$t->path) }}" alt="{{ $t->caption ?: 'Testimoni konsumen Dealer Motor Honda Garut' }}" loading="lazy" class="aspect-[4/5] w-full object-cover transition duration-300 group-hover:scale-105">
+                            <img src="{{ asset('storage/'.$t->path) }}" alt="{{ $t->caption ?: 'Testimoni konsumen untuk '.\App\Support\Helpers::SALES_NAME.', '.\App\Support\Helpers::SALES_LABEL }}" loading="lazy" class="aspect-[4/5] w-full object-cover transition duration-300 group-hover:scale-105">
                         </button>
                     @endforeach
                 </div>
                 <div x-show="i !== null" x-cloak @click.self="i = null" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 text-left" role="dialog" aria-modal="true">
                     <button type="button" @click="i = null" class="absolute right-4 top-4 rounded-full bg-white/10 px-3 py-1.5 text-sm font-bold text-white hover:bg-white/20" aria-label="Tutup">Tutup &times;</button>
                     <figure class="max-h-full max-w-xl">
-                        <img :src="i !== null ? items[i].src : ''" alt="Testimoni konsumen" class="max-h-[80vh] w-auto rounded-xl object-contain">
+                        <img :src="i !== null ? items[i].src : ''" alt="Testimoni konsumen untuk Rian" class="max-h-[80vh] w-auto rounded-xl object-contain">
                         <figcaption x-show="i !== null && items[i].cap" x-text="i !== null ? items[i].cap : ''" class="mt-3 text-center text-sm text-white/90"></figcaption>
                     </figure>
                 </div>

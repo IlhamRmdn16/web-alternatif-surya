@@ -20,7 +20,7 @@
         ['admin.brochures.index', 'Brosur & Daftar Harga', 'admin.brochures.*'],
         ['admin.faqs.index', 'FAQ', 'admin.faqs.*'],
         ['admin.posts.index', 'Berita', 'admin.posts.*'],
-        ['admin.testimonials.index', 'Testimoni Beranda', 'admin.testimonials.*'],
+        ['admin.testimonials.index', 'Testimoni Rian (Beranda)', 'admin.testimonials.*'],
         ['admin.about.edit', 'Tentang Dealer', 'admin.about.*'],
         ['admin.galeri-dealer.index', 'Galeri Dealer', 'admin.galeri-dealer.*'],
         ['admin.about-sales.edit', 'Tentang Sales Counter', 'admin.about-sales.*'],

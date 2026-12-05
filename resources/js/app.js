@@ -29,14 +29,13 @@ const flagMark = (k) => {
     document.cookie = k + '=1; max-age=31536000; path=/; SameSite=Lax';
 };
 
-/* Tombol WhatsApp melayang: simpan nama + nomor sebagai prospek, lalu buka WhatsApp sales counter (atau call center dari halaman Kontak) */
+/* Tombol WhatsApp melayang: simpan nama + nomor sebagai prospek, lalu buka WhatsApp sales counter */
 Alpine.data('waLead', (url) => ({
     open: false, loading: false, name: '', phone: '', error: '', consent: false,
-    callCenter: false,   // true = tujuan call center (dari halaman Kontak)
     topic: '',
     openFor(d) {
         d = d || {};
-        this.error = ''; this.topic = d.topic || ''; this.callCenter = !!d.callCenter;
+        this.error = ''; this.topic = d.topic || '';
         this.open = true;
     },
     async submit() {
@@ -49,7 +48,6 @@ Alpine.data('waLead', (url) => ({
         const win = window.open('', '_blank');
         const r = await post(url, {
             name: this.name, phone: this.phone, consent: this.consent, page: location.href, topic: this.topic,
-            call_center: this.callCenter,
         });
         this.loading = false;
         if (r.ok && r.data.url) {

@@ -1,7 +1,7 @@
 @extends('layouts.frontend')
 
 @section('title', 'Kontak & Lokasi Dealer Motor Honda Garut | Dealer Motor Honda Garut')
-@section('meta_description', 'Alamat, jam operasional, peta lokasi, dan nomor WhatsApp sales counter serta call center resmi dealer motor Honda Garut di Jl. Papandayan No.112, Garut Kota.')
+@section('meta_description', 'Alamat, jam operasional, peta lokasi, dan nomor WhatsApp sales counter resmi dealer motor Honda Garut di Jl. Papandayan No.112, Garut Kota.')
 
 @php
     $address = \App\Support\Helpers::DEALER_ADDRESS;
@@ -9,8 +9,6 @@
     if (! Str::startsWith($embed, 'https://www.google.com/maps/embed')) {
         $embed = 'https://www.google.com/maps?q='.urlencode($address).'&output=embed';
     }
-    $cc = \App\Models\Setting::normalizeNumber($settings['call_center'] ?? '');
-    $ccDisplay = $cc === '' ? '' : (str_starts_with($cc, '62') ? '0'.substr($cc, 2) : $cc);
     $dirUrl = 'https://www.google.com/maps/dir/?api=1&destination='.urlencode($address);
     $hours = ! empty($settings['hours']) ? array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', $settings['hours']))) : [];
 @endphp
@@ -48,11 +46,6 @@
                 <ul class="mt-2 space-y-2 text-sm">
                     <li>{{ \App\Support\Helpers::SALES_LABEL }} ({{ \App\Support\Helpers::SALES_NAME }}): <button type="button" x-data @click="$dispatch('open-wa')" class="font-semibold text-honda hover:underline">{{ \App\Support\Helpers::salesDisplay() }}</button>
                         <span class="block text-xs text-zinc-400">Klik untuk chat WhatsApp {{ \App\Support\Helpers::SALES_NAME }}. Website ini dikelola oleh {{ \App\Support\Helpers::SALES_LABEL }}.</span></li>
-                    @if($ccDisplay)
-                        <li>Call Center: <button type="button" x-data @click="$dispatch('open-wa', { callCenter: true })" class="font-semibold text-honda hover:underline">{{ $ccDisplay }}</button>
-                            <span class="block text-xs text-zinc-400">Klik untuk chat WhatsApp Call Center</span></li>
-                    @endif
-                    @if(! empty($settings['phone']))<li>Telepon: <a href="tel:{{ preg_replace('/[^0-9+]/', '', $settings['phone']) }}" class="font-semibold text-zinc-800 hover:text-honda">{{ $settings['phone'] }}</a></li>@endif
                     @if(! empty($settings['email']))<li>Email: <a href="mailto:{{ $settings['email'] }}" class="break-all font-semibold text-zinc-800 hover:text-honda">{{ $settings['email'] }}</a></li>@endif
                 </ul>
             </div>

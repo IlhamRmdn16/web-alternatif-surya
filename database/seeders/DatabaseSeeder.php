@@ -29,7 +29,7 @@ class DatabaseSeeder extends Seeder
             'home_h1' => 'Dealer Motor Honda Garut Resmi',
             'home_intro' => 'HondaGarut.id adalah website resmi CV. Surya Wijaya Sejahtera, dealer motor Honda di Garut sejak 1991, dikelola oleh Sales Counter Surya Wijaya, Rian Fitriana. Lihat harga setiap tipe, pilihan warna, promo terbaru, dan konsultasikan pembelian atau simulasi kredit langsung dengan Rian.',
             'testimonial_count' => '5.000',
-            'testimonial_text' => 'Dealer motor Honda terpercaya di Garut. Terima kasih atas kepercayaan Anda.',
+            'testimonial_text' => 'Testimoni konsumen untuk Rian Fitriana, Sales Counter Surya Wijaya. Terima kasih atas kepercayaan Anda.',
             'hours' => "Senin - Jumat: 08:00 - 17:00\nSabtu: 08:00 - 16:00\nMinggu: 09:00 - 14:00",
         ];
         foreach ($defaults as $k => $v) {
