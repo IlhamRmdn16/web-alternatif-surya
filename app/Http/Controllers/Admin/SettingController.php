@@ -31,6 +31,10 @@ class SettingController extends Controller
             'tiktok'    => ['TikTok (URL lengkap)', 'text'],
             'youtube'   => ['YouTube (URL lengkap)', 'text'],
         ],
+        'Testimoni di Beranda' => [
+            'testimonial_count' => ['Jumlah konsumen (angka saja, mis. 5.000; tampil sebagai "Lebih dari 5.000 konsumen")', 'text'],
+            'testimonial_text'  => ['Kalimat di bawah judul testimoni', 'textarea'],
+        ],
         'Beranda & SEO' => [
             'home_h1'              => ['Judul utama beranda (H1)', 'text'],
             'home_intro'           => ['Paragraf pengantar beranda', 'textarea'],

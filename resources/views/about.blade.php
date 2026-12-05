@@ -132,27 +132,25 @@
     </div>
 </section>
 
-{{-- SALES COUNTER (hanya foto + nama) --}}
-@if(isset($sales) && $sales->isNotEmpty())
-<section id="sales" class="mx-auto max-w-7xl scroll-mt-24 px-4 pt-10 md:pt-12">
-    <p class="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.2em] text-honda"><span class="h-px w-8 bg-honda/60"></span>Tim Kami</p>
-    <h2 class="mt-3 text-xl font-extrabold leading-tight tracking-tight text-zinc-900 md:text-2xl">Sales Counter</h2>
-    <p class="mt-4 text-sm leading-relaxed text-zinc-600">Tim sales counter yang siap melayani kebutuhan motor Honda Anda di showroom.</p>
-
-    <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5 lg:gap-6">
-        @foreach($sales as $s)
-            <div class="flex flex-col items-center rounded-2xl border border-zinc-200 bg-white p-5 text-center">
-                @if($s->photo)
-                    <img src="{{ asset('storage/'.$s->photo) }}" alt="{{ $s->name }} - Sales Counter Honda Garut" loading="lazy" class="h-24 w-24 rounded-full object-cover ring-4 ring-zinc-100 md:h-28 md:w-28">
-                @else
-                    <div class="flex h-24 w-24 items-center justify-center rounded-full bg-zinc-100 text-2xl font-extrabold text-zinc-400 ring-4 ring-zinc-50 md:h-28 md:w-28">{{ Str::upper(Str::substr($s->name, 0, 1)) }}</div>
-                @endif
-                <p class="mt-4 text-sm font-bold text-zinc-900">{{ $s->name }}</p>
-            </div>
-        @endforeach
-    </div>
+{{-- GALERI DEALER (foto diatur di Admin > Galeri Dealer) --}}
+@if(isset($photos) && $photos->isNotEmpty())
+<section id="galeri" class="mx-auto max-w-7xl scroll-mt-24 px-4 pt-10 md:pt-12">
+    <p class="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.2em] text-honda"><span class="h-px w-8 bg-honda/60"></span>Galeri</p>
+    <h2 class="mt-3 text-xl font-extrabold leading-tight tracking-tight text-zinc-900 md:text-2xl">Suasana dealer kami</h2>
+    <div class="mt-6">@include('partials.photo-gallery', ['photos' => $photos, 'alt' => 'Dealer Motor Honda Garut - CV. Surya Wijaya Sejahtera'])</div>
 </section>
 @endif
+
+{{-- SALES COUNTER: tautan ke halaman Tentang Sales Counter --}}
+<section class="mx-auto max-w-7xl px-4 pt-10 md:pt-12">
+    <div class="flex flex-col gap-4 rounded-3xl bg-zinc-50 p-6 sm:flex-row sm:items-center sm:justify-between md:p-8">
+        <div>
+            <p class="text-base font-bold text-zinc-900">Website ini dikelola oleh {{ \App\Support\Helpers::SALES_LABEL }}, {{ \App\Support\Helpers::SALES_NAME }}.</p>
+            <p class="mt-1 text-sm text-zinc-600">Kenali sales counter yang akan melayani konsultasi motor Honda Anda.</p>
+        </div>
+        <a href="{{ route('about.sales') }}" class="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-honda px-6 py-3 text-sm font-bold text-white transition hover:bg-honda-dark">Tentang Sales Counter <span aria-hidden="true">&rarr;</span></a>
+    </div>
+</section>
 
 {{-- JANGKAUAN LAYANAN: daftar kecamatan --}}
 @if($areas->isNotEmpty())

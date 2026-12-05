@@ -20,9 +20,12 @@
         ['admin.brochures.index', 'Brosur & Daftar Harga', 'admin.brochures.*'],
         ['admin.faqs.index', 'FAQ', 'admin.faqs.*'],
         ['admin.posts.index', 'Berita', 'admin.posts.*'],
-        ['admin.about.edit', 'Tentang Kami', 'admin.about.*'],
+        ['admin.testimonials.index', 'Testimoni Beranda', 'admin.testimonials.*'],
+        ['admin.about.edit', 'Tentang Dealer', 'admin.about.*'],
+        ['admin.galeri-dealer.index', 'Galeri Dealer', 'admin.galeri-dealer.*'],
+        ['admin.about-sales.edit', 'Tentang Sales Counter', 'admin.about-sales.*'],
+        ['admin.galeri-sales.index', 'Galeri Sales Counter', 'admin.galeri-sales.*'],
         ['admin.pages.index', 'Halaman', 'admin.pages.*'],
-        ['admin.sales.index', 'Sales Counter', 'admin.sales.*'],
         ['admin.settings.edit', 'Pengaturan', 'admin.settings.*'],
     ];
     $newProspects = \App\Models\Prospect::where('status', 'baru')->count();

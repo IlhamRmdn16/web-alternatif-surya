@@ -1,5 +1,5 @@
 @extends('admin.layout')
-@section('title', 'Tentang Kami')
+@section('title', 'Tentang Dealer')
 @section('actions')<a href="{{ route('about') }}" target="_blank" class="text-sm font-bold text-honda">Lihat halaman</a>@endsection
 @section('content')
 <form method="POST" enctype="multipart/form-data" action="{{ route('admin.about.update') }}" class="max-w-4xl space-y-6">
