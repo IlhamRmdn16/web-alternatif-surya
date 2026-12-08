@@ -41,10 +41,11 @@ Route::post('/prospek/wa', [ProspectController::class, 'wa'])->middleware('throt
 Route::get('/cari', [SearchController::class, 'go'])->name('search');
 Route::get('/cari/saran', [SearchController::class, 'suggest'])->middleware('throttle:90,1')->name('search.suggest');
 Route::get('/kontak', ContactController::class)->name('contact');
-// Menu "Tentang": Tentang Dealer (/tentang-kami, alamat lama dipertahankan untuk SEO) dan Tentang Sales Counter (Rian)
+// Menu "Tentang": Tentang Dealer (/tentang-kami, alamat lama dipertahankan untuk SEO) dan Tentang Marketing (Rian)
 Route::get('/tentang-kami', AboutController::class)->name('about');
 Route::redirect('/tentang-dealer', '/tentang-kami', 301);
-Route::get('/tentang-sales-counter', AboutSalesController::class)->name('about.sales');
+Route::get('/tentang-marketing', AboutSalesController::class)->name('about.sales');
+Route::redirect('/tentang-sales-counter', '/tentang-marketing', 301);   // alamat versi sebelumnya
 // Halaman statis: /kebijakan-privasi (isi diatur di Admin > Halaman)
 Route::get('/{page}', [StaticPageController::class, 'show'])->whereIn('page', array_keys(PageDefaults::all()))->name('page.show');
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');

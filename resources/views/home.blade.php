@@ -118,7 +118,7 @@
 <section class="mx-auto max-w-7xl px-4 pt-10 md:pt-12" aria-labelledby="testimoni-judul">
     <div class="rounded-2xl bg-zinc-900 px-4 py-6 text-center text-white md:px-8 md:py-8">
         <p class="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-300">
-            <span aria-hidden="true">&#9733;</span> Sales Counter Terpercaya
+            <span aria-hidden="true">&#9733;</span> Marketing Terpercaya
         </p>
         <h2 id="testimoni-judul" class="mx-auto mt-3 max-w-xl text-lg font-extrabold leading-tight md:text-xl">
             Lebih dari <span class="text-red-400">{{ $tCount }}</span> konsumen telah mempercayakan pembelian motor Honda mereka kepada {{ \App\Support\Helpers::SALES_NAME }}

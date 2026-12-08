@@ -1,11 +1,11 @@
 @extends('admin.layout')
-@section('title', 'Tentang Sales Counter')
+@section('title', 'Tentang Marketing')
 @section('actions')<a href="{{ route('about.sales') }}" target="_blank" class="text-sm font-bold text-honda">Lihat halaman</a>@endsection
 @section('content')
 <form method="POST" enctype="multipart/form-data" action="{{ route('admin.about-sales.update') }}" class="max-w-4xl space-y-6">
     @csrf @method('PUT')
 
-    <p class="rounded-xl bg-amber-50 p-4 text-sm text-amber-900">Isi awal adalah <b>contoh</b>, silakan sesuaikan dengan profil Rian. Foto tambahan (kegiatan, serah terima motor, dll.) diatur di menu <a href="{{ route('admin.galeri-sales.index') }}" class="font-bold underline">Galeri Sales Counter</a>.</p>
+    <p class="rounded-xl bg-amber-50 p-4 text-sm text-amber-900">Isi awal adalah <b>contoh</b>, silakan sesuaikan dengan profil Rian. Foto tambahan (kegiatan, serah terima motor, dll.) diatur di menu <a href="{{ route('admin.galeri-sales.index') }}" class="font-bold underline">Galeri Marketing</a>.</p>
 
     <div class="space-y-4 rounded-2xl bg-white p-6 shadow-sm">
         <h2 class="font-bold">1. Profil</h2>

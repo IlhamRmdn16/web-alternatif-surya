@@ -141,14 +141,14 @@
 </section>
 @endif
 
-{{-- SALES COUNTER: tautan ke halaman Tentang Sales Counter --}}
+{{-- MARKETING: tautan ke halaman Tentang Marketing --}}
 <section class="mx-auto max-w-7xl px-4 pt-10 md:pt-12">
     <div class="flex flex-col gap-4 rounded-3xl bg-zinc-50 p-6 sm:flex-row sm:items-center sm:justify-between md:p-8">
         <div>
-            <p class="text-base font-bold text-zinc-900">Website ini dikelola oleh {{ \App\Support\Helpers::SALES_LABEL }}, {{ \App\Support\Helpers::SALES_NAME }}.</p>
-            <p class="mt-1 text-sm text-zinc-600">Kenali sales counter yang akan melayani konsultasi motor Honda Anda.</p>
+            <p class="text-base font-bold text-zinc-900">Website ini dikelola oleh salah satu marketing kami, {{ \App\Support\Helpers::SALES_NAME }}.</p>
+            <p class="mt-1 text-sm text-zinc-600">Kenali marketing yang akan melayani konsultasi motor Honda Anda.</p>
         </div>
-        <a href="{{ route('about.sales') }}" class="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-honda px-6 py-3 text-sm font-bold text-white transition hover:bg-honda-dark">Tentang Sales Counter <span aria-hidden="true">&rarr;</span></a>
+        <a href="{{ route('about.sales') }}" class="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-honda px-6 py-3 text-sm font-bold text-white transition hover:bg-honda-dark">Tentang Marketing <span aria-hidden="true">&rarr;</span></a>
     </div>
 </section>
 

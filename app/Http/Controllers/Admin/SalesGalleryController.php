@@ -11,9 +11,9 @@ class SalesGalleryController extends PhotoController
     protected function meta(): array
     {
         return [
-            'title' => 'Galeri Sales Counter',
+            'title' => 'Galeri Marketing',
             'route' => 'admin.galeri-sales',
-            'hint'  => 'Foto kegiatan / serah terima motor bersama Rian (tampil di halaman Tentang Sales Counter)',
+            'hint'  => 'Foto kegiatan / serah terima motor bersama Rian (tampil di halaman Tentang Marketing)',
         ];
     }
 }

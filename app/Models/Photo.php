@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
  * Foto yang bisa ditambah/diganti dari admin, dikelompokkan per `group`:
  *  - testimonial : foto testimoni konsumen di beranda (maks. 4 yang tampil)
  *  - dealer      : galeri halaman Tentang Dealer
- *  - sales       : galeri halaman Tentang Sales Counter (Rian)
+ *  - sales       : galeri halaman Tentang Marketing (Rian)
  */
 class Photo extends Model
 {

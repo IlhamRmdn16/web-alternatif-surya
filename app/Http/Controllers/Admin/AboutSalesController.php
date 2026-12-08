@@ -41,6 +41,6 @@ class AboutSalesController extends Controller
 
         Setting::updateOrCreate(['key' => 'about_sales'], ['value' => json_encode($data, JSON_UNESCAPED_UNICODE)]);
 
-        return redirect()->route('admin.about-sales.edit')->with('ok', 'Halaman Tentang Sales Counter berhasil disimpan.');
+        return redirect()->route('admin.about-sales.edit')->with('ok', 'Halaman Tentang Marketing berhasil disimpan.');
     }
 }

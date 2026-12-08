@@ -165,7 +165,7 @@
                 <div class="mt-4 flex gap-2.5 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-900">
                     <svg class="mt-0.5 h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
                     <p>Harga di atas belum termasuk diskon khusus. Ingin tanya diskon atau penawaran terbaik?
-                        <button type="button" @click="$dispatch('open-wa')" class="font-bold underline underline-offset-2 hover:text-honda">Hubungi sales counter kami via WhatsApp</button>.</p>
+                        <button type="button" @click="$dispatch('open-wa')" class="font-bold underline underline-offset-2 hover:text-honda">Hubungi marketing kami via WhatsApp</button>.</p>
                 </div>
             </div>
 
@@ -269,7 +269,7 @@
             <template x-if="done">
                 <div class="text-center">
                     <p class="text-base font-bold text-zinc-900">Data terkirim</p>
-                    <p class="mt-2 text-sm text-zinc-600">Terima kasih! Data Anda sudah kami terima dan WhatsApp sales counter dibuka di tab baru. Jika tidak terbuka, klik tombol di bawah.</p>
+                    <p class="mt-2 text-sm text-zinc-600">Terima kasih! Data Anda sudah kami terima dan WhatsApp marketing dibuka di tab baru. Jika tidak terbuka, klik tombol di bawah.</p>
                     <a x-show="waUrl" :href="waUrl" target="_blank" rel="noopener" class="mt-5 block w-full rounded-xl bg-green-500 py-3 text-sm font-semibold text-white hover:bg-green-600">Buka WhatsApp</a>
                     <button @click="open = false" class="mt-3 w-full rounded-xl border border-zinc-300 py-3 text-sm font-semibold">Tutup</button>
                 </div>

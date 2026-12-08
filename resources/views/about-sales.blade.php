@@ -6,7 +6,7 @@
     $points = array_filter(array_map('trim', preg_split('/\R/', (string) $about['highlights'])));
 @endphp
 
-@section('title', ($about['seo_title'] ?: 'Tentang Sales Counter').' | Dealer Motor Honda Garut')
+@section('title', ($about['seo_title'] ?: 'Tentang Marketing').' | Dealer Motor Honda Garut')
 @section('meta_description', $about['seo_description'])
 @section('og_image', $photo)
 
@@ -14,7 +14,7 @@
 <script type="application/ld+json">
 {!! json_encode([
     '@context' => 'https://schema.org', '@type' => 'ProfilePage',
-    'name' => 'Tentang Sales Counter - '.$name,
+    'name' => 'Tentang Marketing - '.$name,
     'url' => route('about.sales'),
     'mainEntity' => [
         '@type' => 'Person', 'name' => $name, 'jobTitle' => $about['role'], 'image' => $photo,
@@ -28,7 +28,7 @@
 {{-- Judul sederhana (tanpa foto) --}}
 <section class="mx-auto max-w-7xl px-4 pt-10 md:pt-12">
     <nav class="text-xs text-zinc-500" aria-label="Breadcrumb">
-        <a href="{{ route('home') }}" class="hover:text-honda">Beranda</a> / <span class="text-zinc-800">Tentang Sales Counter</span>
+        <a href="{{ route('home') }}" class="hover:text-honda">Beranda</a> / <span class="text-zinc-800">Tentang Marketing</span>
     </nav>
     <h1 class="mt-4 text-xl font-extrabold text-zinc-900 md:text-2xl">{{ $about['headline'] }}</h1>
     <div class="mt-3 h-1 w-14 rounded bg-honda"></div>
@@ -76,11 +76,11 @@
 </section>
 @endif
 
-{{-- GALERI (foto tambahan, diatur di Admin > Galeri Sales Counter) --}}
+{{-- GALERI (foto tambahan, diatur di Admin > Galeri Marketing) --}}
 @if($photos->isNotEmpty())
 <section class="mx-auto max-w-7xl px-4 pt-10 md:pt-12">
     <h2 class="text-lg font-extrabold text-zinc-900 md:text-xl">Galeri</h2>
-    <div class="mt-5">@include('partials.photo-gallery', ['photos' => $photos, 'alt' => $name.' - Sales Counter Surya Wijaya'])</div>
+    <div class="mt-5">@include('partials.photo-gallery', ['photos' => $photos, 'alt' => $name.' - Marketing Surya Wijaya'])</div>
 </section>
 @endif
 

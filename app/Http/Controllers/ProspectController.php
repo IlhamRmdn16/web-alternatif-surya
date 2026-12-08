@@ -10,19 +10,19 @@ use Illuminate\Validation\Rule;
 
 class ProspectController extends Controller
 {
-    /** Tujuan tercatat pada prospek: semua chat konsumen diarahkan ke Sales Counter Surya Wijaya (Rian Fitriana). */
+    /** Tujuan tercatat pada prospek: semua chat konsumen diarahkan ke Marketing Surya Wijaya (Rian Fitriana). */
     private function salesLabel(): string
     {
-        return 'Sales Counter '.Helpers::SALES_NAME;
+        return 'Marketing '.Helpers::SALES_NAME;
     }
 
-    /** Sapaan awal pesan WhatsApp ke sales counter. */
+    /** Sapaan awal pesan WhatsApp ke marketing. */
     private function greeting(): string
     {
         return 'Halo Kak '.Helpers::SALES_NAME.' ('.Helpers::SALES_LABEL.')';
     }
 
-    /** Formulir Konsultasi Pembelian (halaman detail motor): simpan prospek lalu kembalikan link WhatsApp sales counter. */
+    /** Formulir Konsultasi Pembelian (halaman detail motor): simpan prospek lalu kembalikan link WhatsApp marketing. */
     public function store(Request $r)
     {
         $r->merge(['dp' => preg_replace('/\D/', '', (string) $r->input('dp')) ?: null]);
@@ -41,7 +41,7 @@ class ProspectController extends Controller
             'required'         => ':attribute wajib diisi.',
             'required_if'      => ':attribute wajib diisi untuk simulasi kredit.',
             'phone.regex'      => 'Format nomor HP tidak valid.',
-            'consent.accepted' => 'Centang persetujuan untuk dihubungi oleh sales counter kami.',
+            'consent.accepted' => 'Centang persetujuan untuk dihubungi oleh marketing kami.',
         ], [
             'name' => 'Nama', 'phone' => 'No. HP', 'purpose' => 'Keperluan', 'dp' => 'Nominal DP', 'tenor' => 'Tenor',
         ]);
@@ -62,7 +62,7 @@ class ProspectController extends Controller
             'sales_name'   => $this->salesLabel(),
         ]);
 
-        // Pesan WhatsApp otomatis berisi data formulir, supaya sales counter langsung paham kebutuhan konsumen.
+        // Pesan WhatsApp otomatis berisi data formulir, supaya marketing langsung paham kebutuhan konsumen.
         $lines = [$this->greeting().", perkenalkan saya {$data['name']}."];
         $lines[] = 'Saya ingin berkonsultasi mengenai pembelian motor Honda di Dealer Motor Honda Garut.';
         $lines[] = '';
@@ -85,7 +85,7 @@ class ProspectController extends Controller
         ]);
     }
 
-    /** Tombol WhatsApp (semua halaman): simpan nama + nomor, lalu kembalikan link WhatsApp sales counter. */
+    /** Tombol WhatsApp (semua halaman): simpan nama + nomor, lalu kembalikan link WhatsApp marketing. */
     public function wa(Request $r)
     {
         $data = $r->validate([
@@ -97,7 +97,7 @@ class ProspectController extends Controller
         ], [
             'required'         => ':attribute wajib diisi.',
             'phone.regex'      => 'Format nomor WhatsApp tidak valid (contoh: 08123456789).',
-            'consent.accepted' => 'Centang persetujuan untuk dihubungi oleh sales counter kami.',
+            'consent.accepted' => 'Centang persetujuan untuk dihubungi oleh marketing kami.',
         ], ['name' => 'Nama', 'phone' => 'Nomor WhatsApp']);
 
         $number = Helpers::salesWa();

@@ -23,8 +23,8 @@
         ['admin.testimonials.index', 'Testimoni Rian (Beranda)', 'admin.testimonials.*'],
         ['admin.about.edit', 'Tentang Dealer', 'admin.about.*'],
         ['admin.galeri-dealer.index', 'Galeri Dealer', 'admin.galeri-dealer.*'],
-        ['admin.about-sales.edit', 'Tentang Sales Counter', 'admin.about-sales.*'],
-        ['admin.galeri-sales.index', 'Galeri Sales Counter', 'admin.galeri-sales.*'],
+        ['admin.about-sales.edit', 'Tentang Marketing', 'admin.about-sales.*'],
+        ['admin.galeri-sales.index', 'Galeri Marketing', 'admin.galeri-sales.*'],
         ['admin.pages.index', 'Halaman', 'admin.pages.*'],
         ['admin.settings.edit', 'Pengaturan', 'admin.settings.*'],
     ];

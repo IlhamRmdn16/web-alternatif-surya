@@ -29,7 +29,7 @@ const flagMark = (k) => {
     document.cookie = k + '=1; max-age=31536000; path=/; SameSite=Lax';
 };
 
-/* Tombol WhatsApp melayang: simpan nama + nomor sebagai prospek, lalu buka WhatsApp sales counter */
+/* Tombol WhatsApp melayang: simpan nama + nomor sebagai prospek, lalu buka WhatsApp marketing */
 Alpine.data('waLead', (url) => ({
     open: false, loading: false, name: '', phone: '', error: '', consent: false,
     topic: '',
@@ -41,7 +41,7 @@ Alpine.data('waLead', (url) => ({
     async submit() {
         this.error = '';
         if (!this.name.trim()) { this.error = 'Nama wajib diisi.'; return; }
-        if (!this.consent) { this.error = 'Centang persetujuan untuk dihubungi oleh sales counter kami.'; return; }
+        if (!this.consent) { this.error = 'Centang persetujuan untuk dihubungi oleh marketing kami.'; return; }
         if (!this.phone.trim()) { this.error = 'Nomor WhatsApp wajib diisi.'; return; }
         if (!/^[0-9+\-\s]{8,20}$/.test(this.phone.trim())) { this.error = 'Format nomor WhatsApp tidak valid (contoh: 08123456789).'; return; }
         this.loading = true;
@@ -116,7 +116,7 @@ Alpine.data('motorPage', (cfg) => {
         },
         async submit() {
             this.error = '';
-            if (!this.consent) { this.error = 'Centang persetujuan untuk dihubungi oleh sales counter kami.'; return; }
+            if (!this.consent) { this.error = 'Centang persetujuan untuk dihubungi oleh marketing kami.'; return; }
             this.loading = true;
             // Buka tab WhatsApp langsung saat klik (agar tidak diblokir popup blocker), isi alamatnya setelah data tersimpan.
             const win = window.open('', '_blank');

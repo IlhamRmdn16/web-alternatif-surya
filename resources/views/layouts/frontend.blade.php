@@ -23,7 +23,7 @@
         ['url' => route('news.index'), 'label' => 'Berita', 'active' => request()->routeIs('news.*')],
         ['url' => route('about'), 'label' => 'Tentang', 'active' => request()->routeIs('about', 'about.sales'), 'children' => [
             ['url' => route('about'), 'label' => 'Tentang Dealer', 'active' => request()->routeIs('about')],
-            ['url' => route('about.sales'), 'label' => 'Tentang Sales Counter ('.explode(' ', \App\Support\Helpers::SALES_NAME)[0].')', 'active' => request()->routeIs('about.sales')],
+            ['url' => route('about.sales'), 'label' => 'Tentang Marketing ('.explode(' ', \App\Support\Helpers::SALES_NAME)[0].')', 'active' => request()->routeIs('about.sales')],
         ]],
         ['url' => route('contact'), 'label' => 'Kontak', 'active' => request()->routeIs('contact')],
     ];
@@ -89,7 +89,7 @@
         'logo' => $logo,
         'image' => $ogImage,
         'foundingDate' => '1991',
-        'telephone' => '+'.\App\Support\Helpers::salesWa(),   // satu-satunya nomor: WhatsApp Sales Counter
+        'telephone' => '+'.\App\Support\Helpers::salesWa(),   // satu-satunya nomor: WhatsApp Marketing
         'email' => $settings['email'] ?? null,
         'address' => ['@type' => 'PostalAddress', 'streetAddress' => 'Jl. Papandayan No.112, Kota Kulon, Kec. Garut Kota', 'addressLocality' => 'Garut', 'addressRegion' => 'Jawa Barat', 'postalCode' => '44114', 'addressCountry' => 'ID'],
         'hasMap' => $mapUrl,
@@ -195,7 +195,7 @@
             <a href="{{ route('home') }}" class="text-lg font-extrabold leading-tight text-white">Dealer Motor <span class="text-red-500">Honda Garut</span></a>
             <p class="mt-0.5 text-xs font-semibold uppercase tracking-widest text-zinc-500">CV. Surya Wijaya Sejahtera</p>
             <p class="mt-3 max-w-sm text-xs leading-relaxed text-zinc-400">Dealer motor Honda di Garut sejak 1991. Daftar harga lengkap, promo terbaru, simulasi kredit, dan konsultasi pembelian motor Honda yang jujur dan transparan.</p>
-            <p class="mt-2 max-w-sm text-xs leading-relaxed text-zinc-400">Website ini dikelola oleh <a href="{{ route('about.sales') }}" class="font-semibold text-white transition hover:text-red-400">{{ \App\Support\Helpers::SALES_LABEL }}, {{ \App\Support\Helpers::SALES_NAME }}</a>.</p>
+            <p class="mt-2 max-w-sm text-xs leading-relaxed text-zinc-400">Website ini dikelola oleh salah satu marketing kami, <a href="{{ route('about.sales') }}" class="font-semibold text-white transition hover:text-red-400">{{ \App\Support\Helpers::SALES_NAME }}</a>.</p>
 
             <div class="mt-4 flex flex-wrap items-center gap-2.5">
                 @foreach($socials as $key => [$label, $paths])
@@ -276,14 +276,14 @@
     </div>
 </footer>
 
-{{-- Tombol WhatsApp melayang (semua halaman): isi nama & nomor -> WhatsApp Sales Counter Surya Wijaya (Rian Fitriana) --}}
+{{-- Tombol WhatsApp melayang (semua halaman): isi nama & nomor -> WhatsApp Marketing Surya Wijaya (Rian Fitriana) --}}
 <div x-data="waLead('{{ route('prospect.wa') }}')" @keydown.escape.window="open = false" @open-wa.window="openFor($event.detail)">
     <button @click="openFor()" class="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-green-500 text-white shadow-lg transition hover:scale-110 hover:bg-green-600 md:bottom-8 md:right-8 md:h-16 md:w-16" aria-label="Chat via WhatsApp">
         <svg class="h-8 w-8 md:h-9 md:w-9" fill="currentColor" viewBox="0 0 24 24"><path d="{{ $waPath }}"/></svg>
     </button>
     <div x-show="open" x-cloak class="fixed inset-0 z-50 flex items-end justify-center overflow-y-auto bg-black/50 p-4 sm:items-center">
         <form @submit.prevent="submit" @click.outside="open = false" class="my-auto w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
-            <h2 class="text-base font-bold text-zinc-900">Chat Sales Counter {{ \App\Support\Helpers::SALES_NAME }}</h2>
+            <h2 class="text-base font-bold text-zinc-900">Chat Marketing {{ \App\Support\Helpers::SALES_NAME }}</h2>
             <p class="mt-1 text-sm text-zinc-500">Isi nama dan nomor WhatsApp Anda, lalu kami arahkan ke WhatsApp {{ \App\Support\Helpers::SALES_NAME }} ({{ \App\Support\Helpers::SALES_LABEL }}).</p>
 
             <label class="mt-4 block text-sm font-semibold">Nama

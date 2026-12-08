@@ -14,7 +14,7 @@ class SitemapController extends Controller
             [$base.'/daftar-harga', now(), '0.9'],
             [$base.'/promo', now(), '0.8'],
             [$base.'/tentang-kami', now(), '0.7'],
-            [$base.'/tentang-sales-counter', now(), '0.6'],
+            [$base.'/tentang-marketing', now(), '0.6'],
             [$base.'/berita', now(), '0.7'],
             [$base.'/kontak', now(), '0.7'],
             [$base.'/kebijakan-privasi', now(), '0.3'],

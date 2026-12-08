@@ -12,22 +12,22 @@ class Helpers
     public const DEALER_ADDRESS = 'Jl. Papandayan No.112, Kota Kulon, Kec. Garut Kota, Kabupaten Garut, Jawa Barat 44114';
 
     /**
-     * Sales Counter Surya Wijaya: satu-satunya tujuan chat/WhatsApp konsumen.
-     * Website ini dikelola oleh Sales Counter Surya Wijaya, yaitu Rian Fitriana.
+     * Marketing Surya Wijaya: satu-satunya tujuan chat/WhatsApp konsumen.
+     * Website ini dikelola oleh salah satu marketing kami, yaitu Rian Fitriana.
      * Untuk mengganti nomor/nama, ubah konstanta di bawah ini.
      */
     public const SALES_NAME    = 'Rian Fitriana';
     public const SALES_PHONE   = '081394955728';
     public const SALES_DISPLAY = '0813-9495-5728';
-    public const SALES_LABEL   = 'Sales Counter Surya Wijaya';
+    public const SALES_LABEL   = 'Marketing Surya Wijaya';
 
-    /** Nomor sales counter format internasional (62...) untuk link wa.me */
+    /** Nomor marketing format internasional (62...) untuk link wa.me */
     public static function salesWa(): string
     {
         return Setting::normalizeNumber(self::SALES_PHONE);
     }
 
-    /** Nomor sales counter untuk ditampilkan (0813-9495-5728) */
+    /** Nomor marketing untuk ditampilkan (0813-9495-5728) */
     public static function salesDisplay(): string
     {
         return self::SALES_DISPLAY;
