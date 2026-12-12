@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\AboutController;
+use App\Http\Controllers\AboutSalesController;
 use App\Http\Controllers\BrochureController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
@@ -40,7 +41,11 @@ Route::post('/prospek/wa', [ProspectController::class, 'wa'])->middleware('throt
 Route::get('/cari', [SearchController::class, 'go'])->name('search');
 Route::get('/cari/saran', [SearchController::class, 'suggest'])->middleware('throttle:90,1')->name('search.suggest');
 Route::get('/kontak', ContactController::class)->name('contact');
+// Menu "Tentang": Tentang Dealer (/tentang-kami, alamat lama dipertahankan untuk SEO) dan Tentang Marketing (Rian)
 Route::get('/tentang-kami', AboutController::class)->name('about');
+Route::redirect('/tentang-dealer', '/tentang-kami', 301);
+Route::get('/tentang-marketing', AboutSalesController::class)->name('about.sales');
+Route::redirect('/tentang-sales-counter', '/tentang-marketing', 301);   // alamat versi sebelumnya
 // Halaman statis: /kebijakan-privasi (isi diatur di Admin > Halaman)
 Route::get('/{page}', [StaticPageController::class, 'show'])->whereIn('page', array_keys(PageDefaults::all()))->name('page.show');
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
@@ -60,13 +65,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('promos', Admin\PromoController::class)->except('show');
         Route::resource('brochures', Admin\BrochureController::class)->except('show');
         Route::resource('faqs', Admin\FaqController::class)->except('show');
-        Route::resource('sales', Admin\SalesContactController::class)->except('show');
+        Route::resource('testimonials', Admin\TestimonialController::class)->except('show');
+        Route::resource('galeri-dealer', Admin\DealerGalleryController::class)->except('show');
+        Route::resource('galeri-sales', Admin\SalesGalleryController::class)->except('show');
         Route::resource('pages', Admin\PageController::class)->only(['index', 'edit', 'update']);
         Route::resource('posts', Admin\PostController::class)->except('show');
         Route::post('uploads/image', [Admin\UploadController::class, 'image'])->name('uploads.image');
 
         Route::get('prospects', [Admin\ProspectController::class, 'index'])->name('prospects.index');
-        Route::get('prospects/export', [Admin\ProspectController::class, 'export'])->name('prospects.export');
         Route::get('prospects/export', [Admin\ProspectController::class, 'export'])->name('prospects.export');
         Route::get('prospects/{prospect}', [Admin\ProspectController::class, 'show'])->name('prospects.show');
         Route::put('prospects/{prospect}', [Admin\ProspectController::class, 'update'])->name('prospects.update');
@@ -74,6 +80,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('about', [Admin\AboutController::class, 'edit'])->name('about.edit');
         Route::put('about', [Admin\AboutController::class, 'update'])->name('about.update');
+
+        Route::get('about-sales', [Admin\AboutSalesController::class, 'edit'])->name('about-sales.edit');
+        Route::put('about-sales', [Admin\AboutSalesController::class, 'update'])->name('about-sales.update');
 
         Route::get('settings', [Admin\SettingController::class, 'edit'])->name('settings.edit');
         Route::put('settings', [Admin\SettingController::class, 'update'])->name('settings.update');

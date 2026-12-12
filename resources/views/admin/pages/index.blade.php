@@ -20,5 +20,5 @@
         </tbody>
     </table>
 </div>
-<p class="mt-4 text-xs text-zinc-500">Halaman <b>Kontak & Lokasi</b> diatur lewat menu <b>Sales Counter</b> (daftar sales) dan <b>Pengaturan</b> (telepon, email, jam operasional).</p>
+<p class="mt-4 text-xs text-zinc-500">Halaman <b>Kontak & Lokasi</b> diatur lewat menu <b>Pengaturan</b> (email, jam operasional). Nomor WhatsApp Marketing (Rian Fitriana) diatur di <code>app/Support/Helpers.php</code>.</p>
 @endsection

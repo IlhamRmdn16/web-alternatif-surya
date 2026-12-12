@@ -11,20 +11,26 @@ class Helpers
 {
     public const DEALER_ADDRESS = 'Jl. Papandayan No.112, Kota Kulon, Kec. Garut Kota, Kabupaten Garut, Jawa Barat 44114';
 
-    /** Admin website: satu-satunya tujuan chat/WhatsApp konsumen (sales counter hanya ditampilkan di halaman Tentang Kami). */
-    public const ADMIN_NAME  = 'Surya Wijaya';
-    public const ADMIN_PHONE = '085199359033';
+    /**
+     * Marketing Surya Wijaya: satu-satunya tujuan chat/WhatsApp konsumen.
+     * Website ini dikelola oleh salah satu marketing kami, yaitu Rian Fitriana.
+     * Untuk mengganti nomor/nama, ubah konstanta di bawah ini.
+     */
+    public const SALES_NAME    = 'Rian Fitriana';
+    public const SALES_PHONE   = '081394955728';
+    public const SALES_DISPLAY = '0813-9495-5728';
+    public const SALES_LABEL   = 'Marketing Surya Wijaya';
 
-    /** Nomor admin format internasional (62...) untuk link wa.me */
-    public static function adminWa(): string
+    /** Nomor marketing format internasional (62...) untuk link wa.me */
+    public static function salesWa(): string
     {
-        return Setting::normalizeNumber(self::ADMIN_PHONE);
+        return Setting::normalizeNumber(self::SALES_PHONE);
     }
 
-    /** Nomor admin untuk ditampilkan (0851-9935-9033) */
-    public static function adminDisplay(): string
+    /** Nomor marketing untuk ditampilkan (0813-9495-5728) */
+    public static function salesDisplay(): string
     {
-        return '0851-9935-9033';
+        return self::SALES_DISPLAY;
     }
 
     public static function uniqueSlug(string $model, string $text, ?int $ignoreId = null): string

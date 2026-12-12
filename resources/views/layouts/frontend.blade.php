@@ -21,10 +21,15 @@
         ['url' => route('pricelist'), 'label' => 'Daftar Harga', 'active' => request()->routeIs('pricelist', 'motor.show')],
         ['url' => route('promos.index'), 'label' => 'Promo', 'active' => request()->routeIs('promos.*')],
         ['url' => route('news.index'), 'label' => 'Berita', 'active' => request()->routeIs('news.*')],
-        ['url' => route('about'), 'label' => 'Tentang Kami', 'active' => request()->routeIs('about')],
+        ['url' => route('about'), 'label' => 'Tentang', 'active' => request()->routeIs('about', 'about.sales'), 'children' => [
+            ['url' => route('about'), 'label' => 'Tentang Dealer', 'active' => request()->routeIs('about')],
+            ['url' => route('about.sales'), 'label' => 'Tentang Marketing ('.explode(' ', \App\Support\Helpers::SALES_NAME)[0].')', 'active' => request()->routeIs('about.sales')],
+        ]],
         ['url' => route('contact'), 'label' => 'Kontak', 'active' => request()->routeIs('contact')],
     ];
-    $footerNav = array_merge($nav, [
+    // Untuk menu HP & footer: dropdown diratakan menjadi tautan biasa
+    $flatNav = collect($nav)->flatMap(fn ($i) => $i['children'] ?? [$i])->all();
+    $footerNav = array_merge($flatNav, [
         ['url' => route('page.show', 'kebijakan-privasi'), 'label' => 'Kebijakan Privasi', 'active' => request()->is('kebijakan-privasi')],
     ]);
 
@@ -84,7 +89,7 @@
         'logo' => $logo,
         'image' => $ogImage,
         'foundingDate' => '1991',
-        'telephone' => $settings['phone'] ?? null,
+        'telephone' => '+'.\App\Support\Helpers::salesWa(),   // satu-satunya nomor: WhatsApp Marketing
         'email' => $settings['email'] ?? null,
         'address' => ['@type' => 'PostalAddress', 'streetAddress' => 'Jl. Papandayan No.112, Kota Kulon, Kec. Garut Kota', 'addressLocality' => 'Garut', 'addressRegion' => 'Jawa Barat', 'postalCode' => '44114', 'addressCountry' => 'ID'],
         'hasMap' => $mapUrl,
@@ -123,13 +128,30 @@
             @if($logo)
                 <img src="{{ $logo }}" alt="Logo {{ $siteName }}" class="h-10 w-auto md:h-12">
             @else
-                <span class="text-lg font-extrabold leading-tight text-zinc-900 md:text-xl">Dealer Motor <span class="text-honda">Honda Garut</span></span>
+                <span class="text-base font-extrabold leading-tight text-zinc-900 md:text-lg">Dealer Motor <span class="text-honda">Honda Garut</span></span>
             @endif
         </a>
 
         <nav class="hidden items-center gap-1 lg:flex" aria-label="Menu utama">
             @foreach($nav as $item)
-                <a href="{{ $item['url'] }}" class="rounded-lg px-3 py-2 text-sm font-semibold transition lg:px-3.5 {{ $item['active'] ? 'bg-honda text-white' : 'text-zinc-700 hover:bg-zinc-100' }}">{{ $item['label'] }}</a>
+                @if(! empty($item['children']))
+                    {{-- Dropdown "Tentang": buka dengan hover (desktop) atau klik --}}
+                    <div class="relative" x-data="{ o: false }" @mouseenter="o = true" @mouseleave="o = false" @keydown.escape="o = false" @click.outside="o = false">
+                        <button type="button" @click="o = !o" :aria-expanded="o" aria-haspopup="true" class="flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-semibold transition lg:px-3.5 {{ $item['active'] ? 'bg-honda text-white' : 'text-zinc-700 hover:bg-zinc-100' }}">
+                            {{ $item['label'] }}
+                            <svg class="h-3.5 w-3.5 transition" :class="o ? 'rotate-180' : ''" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div x-show="o" x-cloak class="absolute left-0 top-full z-50 w-64 pt-2">
+                            <div class="rounded-xl border border-zinc-200 bg-white p-1.5 shadow-lg">
+                                @foreach($item['children'] as $child)
+                                    <a href="{{ $child['url'] }}" class="block rounded-lg px-3 py-2.5 text-sm font-semibold {{ $child['active'] ? 'bg-red-50 text-honda' : 'text-zinc-700 hover:bg-zinc-100' }}">{{ $child['label'] }}</a>
+                                @endforeach
+                            </div>
+                        </div>
+                    </div>
+                @else
+                    <a href="{{ $item['url'] }}" class="rounded-lg px-3 py-2 text-sm font-semibold transition lg:px-3.5 {{ $item['active'] ? 'bg-honda text-white' : 'text-zinc-700 hover:bg-zinc-100' }}">{{ $item['label'] }}</a>
+                @endif
             @endforeach
         </nav>
 
@@ -162,7 +184,7 @@
     </nav>
 </header>
 
-<main class="pb-20">@yield('content')</main>
+<main class="pb-10 md:pb-12">@yield('content')</main>
 
 @include('partials.cookie-notice')
 
@@ -171,8 +193,9 @@
         {{-- Brand --}}
         <div class="col-span-2 lg:col-span-4">
             <a href="{{ route('home') }}" class="text-lg font-extrabold leading-tight text-white">Dealer Motor <span class="text-red-500">Honda Garut</span></a>
-            <p class="mt-0.5 text-[10px] font-semibold uppercase tracking-widest text-zinc-500">CV. Surya Wijaya Sejahtera</p>
+            <p class="mt-0.5 text-xs font-semibold uppercase tracking-widest text-zinc-500">CV. Surya Wijaya Sejahtera</p>
             <p class="mt-3 max-w-sm text-xs leading-relaxed text-zinc-400">Dealer motor Honda di Garut sejak 1991. Daftar harga lengkap, promo terbaru, simulasi kredit, dan konsultasi pembelian motor Honda yang jujur dan transparan.</p>
+            <p class="mt-2 max-w-sm text-xs leading-relaxed text-zinc-400">Website ini dikelola oleh salah satu marketing kami, <a href="{{ route('about.sales') }}" class="font-semibold text-white transition hover:text-red-400">{{ \App\Support\Helpers::SALES_NAME }}</a>.</p>
 
             <div class="mt-4 flex flex-wrap items-center gap-2.5">
                 @foreach($socials as $key => [$label, $paths])
@@ -182,7 +205,7 @@
                         </a>
                     @endif
                 @endforeach
-                <button type="button" x-data @click="$dispatch('open-wa')" aria-label="Chat Admin Surya Wijaya via WhatsApp" title="Chat Admin Surya Wijaya" class="{{ $iconBtn }}">
+                <button type="button" x-data @click="$dispatch('open-wa')" aria-label="Chat {{ \App\Support\Helpers::SALES_NAME }} via WhatsApp" title="Chat {{ \App\Support\Helpers::SALES_NAME }} ({{ \App\Support\Helpers::SALES_LABEL }})" class="{{ $iconBtn }}">
                     <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="{{ $waPath }}"/></svg>
                 </button>
             </div>
@@ -208,14 +231,8 @@
                 </li>
                 <li class="flex gap-2.5">
                     <svg class="mt-0.5 h-4 w-4 shrink-0 text-red-500" fill="currentColor" viewBox="0 0 24 24"><path d="{{ $waPath }}"/></svg>
-                    <span class="text-zinc-400">Admin Website (Surya Wijaya):<br><button type="button" x-data @click="$dispatch('open-wa')" class="font-semibold text-white transition hover:text-red-400">{{ \App\Support\Helpers::adminDisplay() }}</button></span>
+                    <span class="text-zinc-400">{{ \App\Support\Helpers::SALES_LABEL }} ({{ \App\Support\Helpers::SALES_NAME }}):<br><button type="button" x-data @click="$dispatch('open-wa')" class="font-semibold text-white transition hover:text-red-400">{{ \App\Support\Helpers::salesDisplay() }}</button></span>
                 </li>
-                @if(! empty($settings['phone']))
-                    <li class="flex gap-2.5">
-                        <svg class="mt-0.5 h-4 w-4 shrink-0 text-red-500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                        <a href="tel:{{ preg_replace('/[^0-9+]/', '', $settings['phone']) }}" class="text-zinc-400 transition hover:text-white">{{ $settings['phone'] }}</a>
-                    </li>
-                @endif
                 @if(! empty($settings['email']))
                     <li class="flex gap-2.5">
                         <svg class="mt-0.5 h-4 w-4 shrink-0 text-red-500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
@@ -253,21 +270,21 @@
     </div>
 
     <div class="border-t border-zinc-800">
-        <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-1 px-4 py-3 text-center text-[11px] text-zinc-500 md:flex-row md:text-left">
+        <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-1 px-4 py-3 text-center text-xs text-zinc-500 md:flex-row md:text-left">
             <p>&copy; {{ date('Y') }} HondaGarut.id - CV. Surya Wijaya Sejahtera. Seluruh hak cipta dilindungi.<a href="{{ route('page.show', 'kebijakan-privasi') }}" class="underline underline-offset-2 hover:text-white">Kebijakan Privasi</a></p>
         </div>
     </div>
 </footer>
 
-{{-- Tombol WhatsApp melayang (semua halaman): isi nama & nomor -> WhatsApp Admin Surya Wijaya --}}
+{{-- Tombol WhatsApp melayang (semua halaman): isi nama & nomor -> WhatsApp Marketing Surya Wijaya (Rian Fitriana) --}}
 <div x-data="waLead('{{ route('prospect.wa') }}')" @keydown.escape.window="open = false" @open-wa.window="openFor($event.detail)">
     <button @click="openFor()" class="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-green-500 text-white shadow-lg transition hover:scale-110 hover:bg-green-600 md:bottom-8 md:right-8 md:h-16 md:w-16" aria-label="Chat via WhatsApp">
         <svg class="h-8 w-8 md:h-9 md:w-9" fill="currentColor" viewBox="0 0 24 24"><path d="{{ $waPath }}"/></svg>
     </button>
     <div x-show="open" x-cloak class="fixed inset-0 z-50 flex items-end justify-center overflow-y-auto bg-black/50 p-4 sm:items-center">
         <form @submit.prevent="submit" @click.outside="open = false" class="my-auto w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
-            <h2 class="text-lg font-bold text-zinc-900" x-text="callCenter ? 'Hubungi Call Center' : 'Chat Admin Surya Wijaya'">Chat Admin Surya Wijaya</h2>
-            <p class="mt-1 text-sm text-zinc-500" x-text="callCenter ? 'Isi nama dan nomor WhatsApp Anda, lalu kami arahkan ke WhatsApp call center.' : 'Isi nama dan nomor WhatsApp Anda, lalu kami arahkan ke WhatsApp Admin Surya Wijaya.'">Isi nama dan nomor WhatsApp Anda, lalu kami arahkan ke WhatsApp Admin Surya Wijaya.</p>
+            <h2 class="text-base font-bold text-zinc-900">Chat Marketing {{ \App\Support\Helpers::SALES_NAME }}</h2>
+            <p class="mt-1 text-sm text-zinc-500">Isi nama dan nomor WhatsApp Anda, lalu kami arahkan ke WhatsApp {{ \App\Support\Helpers::SALES_NAME }} ({{ \App\Support\Helpers::SALES_LABEL }}).</p>
 
             <label class="mt-4 block text-sm font-semibold">Nama
                 <input x-model="name" type="text" maxlength="100" class="mt-1 w-full rounded-xl border border-zinc-300 px-4 py-2.5 focus:border-honda focus:ring-honda">
@@ -277,7 +294,7 @@
             </label>
             <label class="mt-4 flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-zinc-600">
                 <input type="checkbox" x-model="consent" class="mt-0.5 h-4 w-4 shrink-0 rounded border-zinc-300 text-honda focus:ring-honda">
-                <span>Dengan mengirimkan formulir ini, saya menyetujui untuk dihubungi oleh admin Surya Wijaya melalui WhatsApp atau telepon, dan data saya diproses sesuai <a href="{{ route('page.show', 'kebijakan-privasi') }}" target="_blank" class="font-semibold text-honda underline">Kebijakan Privasi</a>.</span>
+                <span>Dengan mengirimkan formulir ini, saya menyetujui untuk dihubungi oleh {{ \App\Support\Helpers::SALES_LABEL }} ({{ \App\Support\Helpers::SALES_NAME }}) melalui WhatsApp atau telepon, dan data saya diproses sesuai <a href="{{ route('page.show', 'kebijakan-privasi') }}" target="_blank" class="font-semibold text-honda underline">Kebijakan Privasi</a>.</span>
             </label>
             <p x-show="error" x-text="error" class="mt-3 text-sm text-red-600"></p>
             <div class="mt-5 flex gap-3">

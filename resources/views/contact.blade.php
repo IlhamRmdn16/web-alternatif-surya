@@ -1,7 +1,7 @@
 @extends('layouts.frontend')
 
 @section('title', 'Kontak & Lokasi Dealer Motor Honda Garut | Dealer Motor Honda Garut')
-@section('meta_description', 'Alamat, jam operasional, peta lokasi, dan nomor WhatsApp admin serta call center resmi dealer motor Honda Garut di Jl. Papandayan No.112, Garut Kota.')
+@section('meta_description', 'Alamat, jam operasional, peta lokasi, dan nomor WhatsApp marketing resmi dealer motor Honda Garut di Jl. Papandayan No.112, Garut Kota.')
 
 @php
     $address = \App\Support\Helpers::DEALER_ADDRESS;
@@ -9,8 +9,6 @@
     if (! Str::startsWith($embed, 'https://www.google.com/maps/embed')) {
         $embed = 'https://www.google.com/maps?q='.urlencode($address).'&output=embed';
     }
-    $cc = \App\Models\Setting::normalizeNumber($settings['call_center'] ?? '');
-    $ccDisplay = $cc === '' ? '' : (str_starts_with($cc, '62') ? '0'.substr($cc, 2) : $cc);
     $dirUrl = 'https://www.google.com/maps/dir/?api=1&destination='.urlencode($address);
     $hours = ! empty($settings['hours']) ? array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', $settings['hours']))) : [];
 @endphp
@@ -26,13 +24,13 @@
 @endpush
 
 @section('content')
-<section class="mx-auto max-w-7xl px-4 pt-10">
+<section class="mx-auto max-w-7xl px-4 pt-10 md:pt-12">
     <nav class="text-xs text-zinc-500" aria-label="Breadcrumb">
         <a href="{{ route('home') }}" class="hover:text-honda">Beranda</a> / <span class="text-zinc-800">Kontak & Lokasi</span>
     </nav>
-    <h1 class="mt-4 text-2xl font-extrabold text-zinc-900 md:text-4xl">Kontak & Lokasi Dealer Motor Honda Garut</h1>
+    <h1 class="mt-4 text-xl font-extrabold text-zinc-900 md:text-2xl">Kontak & Lokasi Dealer Motor Honda Garut</h1>
     <div class="mt-3 h-1 w-14 rounded bg-honda"></div>
-    <p class="mt-4 text-sm leading-relaxed text-zinc-600 md:text-base">Kunjungi showroom kami atau hubungi admin kami untuk menanyakan stok, harga, promo, dan simulasi kredit motor Honda.</p>
+    <p class="mt-4 text-sm leading-relaxed text-zinc-600">Kunjungi showroom kami atau hubungi marketing kami untuk menanyakan stok, harga, promo, dan simulasi kredit motor Honda.</p>
 
     {{-- Info + peta --}}
     <div class="mt-8 grid gap-6 lg:grid-cols-5 lg:gap-8">
@@ -46,13 +44,8 @@
             <div>
                 <p class="text-xs font-bold uppercase tracking-widest text-zinc-400">Hubungi kami</p>
                 <ul class="mt-2 space-y-2 text-sm">
-                    <li>Admin Website (Surya Wijaya): <button type="button" x-data @click="$dispatch('open-wa')" class="font-semibold text-honda hover:underline">{{ \App\Support\Helpers::adminDisplay() }}</button>
-                        <span class="block text-xs text-zinc-400">Klik untuk chat WhatsApp Admin Surya Wijaya</span></li>
-                    @if($ccDisplay)
-                        <li>Call Center: <button type="button" x-data @click="$dispatch('open-wa', { callCenter: true })" class="font-semibold text-honda hover:underline">{{ $ccDisplay }}</button>
-                            <span class="block text-xs text-zinc-400">Klik untuk chat WhatsApp Call Center</span></li>
-                    @endif
-                    @if(! empty($settings['phone']))<li>Telepon: <a href="tel:{{ preg_replace('/[^0-9+]/', '', $settings['phone']) }}" class="font-semibold text-zinc-800 hover:text-honda">{{ $settings['phone'] }}</a></li>@endif
+                    <li>{{ \App\Support\Helpers::SALES_LABEL }} ({{ \App\Support\Helpers::SALES_NAME }}): <button type="button" x-data @click="$dispatch('open-wa')" class="font-semibold text-honda hover:underline">{{ \App\Support\Helpers::salesDisplay() }}</button>
+                        <span class="block text-xs text-zinc-400">Klik untuk chat WhatsApp {{ \App\Support\Helpers::SALES_NAME }}. Website ini dikelola oleh salah satu marketing kami.</span></li>
                     @if(! empty($settings['email']))<li>Email: <a href="mailto:{{ $settings['email'] }}" class="break-all font-semibold text-zinc-800 hover:text-honda">{{ $settings['email'] }}</a></li>@endif
                 </ul>
             </div>

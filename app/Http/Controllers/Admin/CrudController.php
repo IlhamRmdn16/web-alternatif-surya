@@ -18,14 +18,18 @@ abstract class CrudController extends Controller
 
     protected function find($id): Model
     {
-        $m = new ($this->cfg()['model']);
-        return $m->where($m->getRouteKeyName(), $id)->firstOrFail();
+        $c = $this->cfg();
+        $m = new ($c['model']);
+        $q = $m->newQuery();
+        if (isset($c['scope'])) ($c['scope'])($q);   // mis. hanya foto milik satu kelompok
+        return $q->where($m->getRouteKeyName(), $id)->firstOrFail();
     }
 
     public function index()
     {
         $c = $this->cfg();
         $q = $c['model']::query();
+        if (isset($c['scope'])) ($c['scope'])($q);
         foreach ($c['order'] ?? ['id'] as $col) $q->orderBy($col);
         $items = $q->paginate(20);
         return view('admin.crud.index', compact('c', 'items'));
@@ -42,6 +46,7 @@ abstract class CrudController extends Controller
     {
         $c = $this->cfg();
         $data = $this->validated($r, null);
+        $data = array_merge($data, $c['defaults'] ?? []);   // nilai tetap, mis. kelompok foto
         if (isset($c['slug_from'])) $data['slug'] = Helpers::uniqueSlug($c['model'], $data[$c['slug_from']]);
         $c['model']::create($data);
         return redirect()->route($c['route'].'.index')->with('ok', $c['title'].' berhasil ditambahkan.');

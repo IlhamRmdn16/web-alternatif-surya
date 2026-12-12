@@ -29,27 +29,25 @@ const flagMark = (k) => {
     document.cookie = k + '=1; max-age=31536000; path=/; SameSite=Lax';
 };
 
-/* Tombol WhatsApp melayang: simpan nama + nomor sebagai prospek, lalu buka WhatsApp admin (atau call center dari halaman Kontak) */
+/* Tombol WhatsApp melayang: simpan nama + nomor sebagai prospek, lalu buka WhatsApp marketing */
 Alpine.data('waLead', (url) => ({
     open: false, loading: false, name: '', phone: '', error: '', consent: false,
-    callCenter: false,   // true = tujuan call center (dari halaman Kontak)
     topic: '',
     openFor(d) {
         d = d || {};
-        this.error = ''; this.topic = d.topic || ''; this.callCenter = !!d.callCenter;
+        this.error = ''; this.topic = d.topic || '';
         this.open = true;
     },
     async submit() {
         this.error = '';
         if (!this.name.trim()) { this.error = 'Nama wajib diisi.'; return; }
-        if (!this.consent) { this.error = 'Centang persetujuan untuk dihubungi oleh admin kami.'; return; }
+        if (!this.consent) { this.error = 'Centang persetujuan untuk dihubungi oleh marketing kami.'; return; }
         if (!this.phone.trim()) { this.error = 'Nomor WhatsApp wajib diisi.'; return; }
         if (!/^[0-9+\-\s]{8,20}$/.test(this.phone.trim())) { this.error = 'Format nomor WhatsApp tidak valid (contoh: 08123456789).'; return; }
         this.loading = true;
         const win = window.open('', '_blank');
         const r = await post(url, {
             name: this.name, phone: this.phone, consent: this.consent, page: location.href, topic: this.topic,
-            call_center: this.callCenter,
         });
         this.loading = false;
         if (r.ok && r.data.url) {
@@ -118,7 +116,7 @@ Alpine.data('motorPage', (cfg) => {
         },
         async submit() {
             this.error = '';
-            if (!this.consent) { this.error = 'Centang persetujuan untuk dihubungi oleh admin kami.'; return; }
+            if (!this.consent) { this.error = 'Centang persetujuan untuk dihubungi oleh marketing kami.'; return; }
             this.loading = true;
             // Buka tab WhatsApp langsung saat klik (agar tidak diblokir popup blocker), isi alamatnya setelah data tersimpan.
             const win = window.open('', '_blank');

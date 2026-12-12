@@ -17,8 +17,6 @@ class SettingController extends Controller
             'ga_id'     => ['Google Analytics Measurement ID (mis. G-XXXXXXXXXX; aktif hanya saat APP_ENV=production)', 'text'],
         ],
         'Kontak' => [
-            'call_center' => ['Nomor WhatsApp Call Center (tampil di halaman Kontak; mis. 08123456789)', 'text'],
-            'phone'     => ['Telepon', 'text'],
             'email'     => ['Email', 'text'],
             'address'   => ['Alamat dealer', 'textarea'],
             'map_url'   => ['Link Google Maps', 'text'],
@@ -30,6 +28,10 @@ class SettingController extends Controller
             'facebook'  => ['Facebook (URL lengkap)', 'text'],
             'tiktok'    => ['TikTok (URL lengkap)', 'text'],
             'youtube'   => ['YouTube (URL lengkap)', 'text'],
+        ],
+        'Testimoni untuk Rian di Beranda' => [
+            'testimonial_count' => ['Jumlah konsumen yang dilayani Rian (angka saja, mis. 5.000; tampil sebagai "Lebih dari 5.000 konsumen")', 'text'],
+            'testimonial_text'  => ['Kalimat di bawah judul testimoni', 'textarea'],
         ],
         'Beranda & SEO' => [
             'home_h1'              => ['Judul utama beranda (H1)', 'text'],

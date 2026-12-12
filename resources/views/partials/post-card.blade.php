@@ -1,15 +1,16 @@
-{{-- Param: $post, $compact (opsional: true = lebih ringkas di HP, dipakai di beranda) --}}
-@php($compact = $compact ?? false)
+{{-- Param: $post. Ukuran & susunan SAMA dengan kartu motor (partials/series-card): gambar persegi, isi p-4, tombol di bawah. --}}
 <a href="{{ route('news.show', $post) }}" class="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white transition hover:border-honda hover:shadow-lg">
-    @if($post->cover)
-        <img src="{{ asset('storage/'.$post->cover) }}" alt="{{ $post->title }}" loading="lazy" class="aspect-[16/10] w-full object-cover transition duration-300 group-hover:scale-[1.02]">
-    @else
-        <div class="flex aspect-[16/10] w-full items-center justify-center bg-zinc-100 text-xs text-zinc-400">Berita</div>
-    @endif
-    <div class="flex flex-1 flex-col {{ $compact ? 'p-3 sm:p-5' : 'p-5' }}">
-        <p class="text-xs font-semibold text-zinc-400">{{ ($post->published_at ?? $post->created_at)->translatedFormat('d F Y') }}</p>
-        <h3 class="mt-1 line-clamp-2 font-bold leading-snug text-zinc-900 group-hover:text-honda {{ $compact ? 'text-sm sm:text-base md:text-lg' : 'text-base md:text-lg' }}">{{ $post->title }}</h3>
-        <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-zinc-600 {{ $compact ? 'hidden sm:block' : '' }}">{{ $post->summary }}</p>
-        <span class="mt-auto pt-3 font-bold text-honda {{ $compact ? 'text-xs sm:text-sm' : 'text-sm' }}">Baca selengkapnya</span>
+    <div class="relative aspect-square bg-zinc-50">
+        <span class="absolute left-3 top-3 z-10 rounded-full bg-honda px-2.5 py-1 text-xs font-semibold text-white">Berita</span>
+        @if($post->cover)
+            <img src="{{ asset('storage/'.$post->cover) }}" alt="{{ $post->title }}" loading="lazy" class="h-full w-full object-cover transition duration-300 group-hover:scale-105">
+        @else
+            <div class="flex h-full items-center justify-center text-xs text-zinc-400">Foto belum tersedia</div>
+        @endif
+    </div>
+    <div class="flex flex-1 flex-col p-4">
+        <p class="text-xs text-zinc-500">{{ ($post->published_at ?? $post->created_at)->translatedFormat('d F Y') }}</p>
+        <h3 class="mt-0.5 line-clamp-2 text-sm font-bold leading-snug text-zinc-900 group-hover:text-honda">{{ $post->title }}</h3>
+        <span class="mt-auto block pt-4"><span class="block rounded-xl bg-zinc-900 py-2.5 text-center text-sm font-semibold text-white transition group-hover:bg-honda">Baca selengkapnya</span></span>
     </div>
 </a>

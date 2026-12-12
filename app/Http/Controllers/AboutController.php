@@ -2,16 +2,17 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\SalesContact;
+use App\Models\Photo;
 use App\Support\About;
 
 class AboutController extends Controller
 {
+    /** Tentang Dealer: isi halaman + galeri foto dealer (diatur di Admin). */
     public function __invoke()
     {
-        // Sales counter hanya tampil di halaman ini (foto + nama saja).
-        $sales = SalesContact::where('is_active', true)->orderBy('sort')->orderBy('id')->get(['id', 'name', 'photo']);
-
-        return view('about', ['about' => About::get(), 'sales' => $sales]);
+        return view('about', [
+            'about'  => About::get(),
+            'photos' => Photo::shown(Photo::GROUP_DEALER)->get(),
+        ]);
     }
 }

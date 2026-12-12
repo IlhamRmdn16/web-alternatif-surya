@@ -4,20 +4,25 @@ namespace App\Http\Controllers;
 
 use App\Models\Motor;
 use App\Models\Prospect;
-use App\Models\Setting;
 use App\Support\Helpers;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
 class ProspectController extends Controller
 {
-    /** Tujuan tercatat pada prospek: semua chat konsumen diarahkan ke admin website. */
-    private function adminLabel(): string
+    /** Tujuan tercatat pada prospek: semua chat konsumen diarahkan ke Marketing Surya Wijaya (Rian Fitriana). */
+    private function salesLabel(): string
     {
-        return 'Admin '.Helpers::ADMIN_NAME;
+        return 'Marketing '.Helpers::SALES_NAME;
     }
 
-    /** Formulir Konsultasi Pembelian (halaman detail motor): simpan prospek lalu kembalikan link WhatsApp admin. */
+    /** Sapaan awal pesan WhatsApp ke marketing. */
+    private function greeting(): string
+    {
+        return 'Halo Kak '.Helpers::SALES_NAME.' ('.Helpers::SALES_LABEL.')';
+    }
+
+    /** Formulir Konsultasi Pembelian (halaman detail motor): simpan prospek lalu kembalikan link WhatsApp marketing. */
     public function store(Request $r)
     {
         $r->merge(['dp' => preg_replace('/\D/', '', (string) $r->input('dp')) ?: null]);
@@ -36,7 +41,7 @@ class ProspectController extends Controller
             'required'         => ':attribute wajib diisi.',
             'required_if'      => ':attribute wajib diisi untuk simulasi kredit.',
             'phone.regex'      => 'Format nomor HP tidak valid.',
-            'consent.accepted' => 'Centang persetujuan untuk dihubungi oleh admin kami.',
+            'consent.accepted' => 'Centang persetujuan untuk dihubungi oleh marketing kami.',
         ], [
             'name' => 'Nama', 'phone' => 'No. HP', 'purpose' => 'Keperluan', 'dp' => 'Nominal DP', 'tenor' => 'Tenor',
         ]);
@@ -54,11 +59,11 @@ class ProspectController extends Controller
             'color_name'   => $data['color_name'] ?? null,
             'dp'           => $simulasi ? $data['dp'] : null,
             'tenor'        => $simulasi ? $data['tenor'] : null,
-            'sales_name'   => $this->adminLabel(),
+            'sales_name'   => $this->salesLabel(),
         ]);
 
-        // Pesan WhatsApp otomatis berisi data formulir, supaya admin langsung paham kebutuhan konsumen.
-        $lines = ['Halo Admin '.Helpers::ADMIN_NAME.", perkenalkan saya {$data['name']}."];
+        // Pesan WhatsApp otomatis berisi data formulir, supaya marketing langsung paham kebutuhan konsumen.
+        $lines = [$this->greeting().", perkenalkan saya {$data['name']}."];
         $lines[] = 'Saya ingin berkonsultasi mengenai pembelian motor Honda di Dealer Motor Honda Garut.';
         $lines[] = '';
         $lines[] = 'Keperluan: '.Prospect::PURPOSES[$data['purpose']];
@@ -76,38 +81,28 @@ class ProspectController extends Controller
 
         return response()->json([
             'message' => 'Terima kasih! Data Anda sudah kami terima.',
-            'url'     => 'https://wa.me/'.Helpers::adminWa().'?text='.rawurlencode(implode("\n", $lines)),
+            'url'     => 'https://wa.me/'.Helpers::salesWa().'?text='.rawurlencode(implode("\n", $lines)),
         ]);
     }
 
-    /** Tombol WhatsApp (semua halaman): simpan nama + nomor, lalu kembalikan link WhatsApp admin (atau call center dari halaman Kontak). */
+    /** Tombol WhatsApp (semua halaman): simpan nama + nomor, lalu kembalikan link WhatsApp marketing. */
     public function wa(Request $r)
     {
         $data = $r->validate([
             'name'        => 'required|string|max:100',
             'phone'       => ['required', 'string', 'regex:/^[0-9+\-\s]{8,20}$/'],
-            'call_center' => 'nullable|boolean',
             'topic'       => 'nullable|string|max:150',
             'page'        => 'nullable|string|max:255',
             'consent'     => 'accepted',
         ], [
             'required'         => ':attribute wajib diisi.',
             'phone.regex'      => 'Format nomor WhatsApp tidak valid (contoh: 08123456789).',
-            'consent.accepted' => 'Centang persetujuan untuk dihubungi oleh admin kami.',
+            'consent.accepted' => 'Centang persetujuan untuk dihubungi oleh marketing kami.',
         ], ['name' => 'Nama', 'phone' => 'Nomor WhatsApp']);
 
-        if ($r->boolean('call_center')) {
-            $number = Setting::normalizeNumber(Setting::where('key', 'call_center')->value('value'));
-            if ($number === '') {
-                return response()->json(['message' => 'Nomor call center belum tersedia.'], 422);
-            }
-            $targetName = 'Call Center';
-            $greeting = 'Halo Call Center Dealer Motor Honda Garut';
-        } else {
-            $number = Helpers::adminWa();
-            $targetName = $this->adminLabel();
-            $greeting = 'Halo Admin '.Helpers::ADMIN_NAME;
-        }
+        $number = Helpers::salesWa();
+        $targetName = $this->salesLabel();
+        $greeting = $this->greeting();
 
         Prospect::create([
             'source'     => 'whatsapp',

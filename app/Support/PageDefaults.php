@@ -21,7 +21,7 @@ class PageDefaults
 <p>Kami hanya mengumpulkan data yang Anda isi sendiri melalui website:</p>
 <ul>
 <li><strong>Formulir Konsultasi Pembelian:</strong> nama, nomor HP/WhatsApp, keperluan (tanya stok, simulasi kredit, booking unit, atau lainnya), serta unit yang Anda minati. Untuk simulasi kredit, kami juga menyimpan nominal DP dan tenor yang Anda pilih.</li>
-<li><strong>Tombol WhatsApp:</strong> nama dan nomor WhatsApp yang Anda isi, sebelum Anda diarahkan ke WhatsApp admin kami (atau call center).</li>
+<li><strong>Tombol WhatsApp:</strong> nama dan nomor WhatsApp yang Anda isi, sebelum Anda diarahkan ke WhatsApp Marketing Surya Wijaya, Rian Fitriana.</li>
 <li><strong>Data penggunaan website:</strong> melalui Google Analytics, misalnya halaman yang dibuka, durasi kunjungan, jenis perangkat dan browser, serta perkiraan wilayah. Data ini bersifat statistik dan tidak mencakup nama atau nomor telepon Anda.</li>
 </ul>
 <h2>Cara kami menggunakan data</h2>
